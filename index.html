@@ -497,7 +497,7 @@ tr.picked .to-calc{color:#fff;background:var(--teal);border-color:var(--teal)}
 *{box-sizing:border-box}
 
 main{max-width:932px;margin:0 auto;padding:clamp(14px,3vw,30px) 16px 32px}
-header,.bar,.toolbar,.details-title,.hint{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,.bar,.toolbar,.details-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
 h1,h2,p{margin:0}
 h1{font-size:clamp(22px,4.2vw,29px);letter-spacing:.02em;line-height:1.35}
 h2{font-size:17px}
@@ -547,17 +547,6 @@ label input,label select{margin-top:5px}
 #samples .duo{margin-top:10px}
 #source{margin:9px 0 0;overflow-wrap:anywhere}
 #source:empty{display:none}
-#summary{margin:15px 0;background:#104842;color:white;border-radius:16px;overflow:hidden}
-.numbers{display:grid;grid-template-columns:1.24fr 1fr 1fr;align-items:center;padding:20px var(--pad)}
-.amount+.amount{border-left:1px solid #ffffff38;padding-left:clamp(14px,3.2vw,30px)}
-.amount span{color:#d7eee8;font-size:14px}
-.amount b{display:block;white-space:nowrap;font-size:clamp(20px,3.2vw,27px);line-height:1.4;letter-spacing:.005em}
-.amount:first-child b{font-size:clamp(28px,4.6vw,38px);color:#e1f7b8}
-.amount small{display:block;color:#deeeea}
-.amount.negative b{color:#ffdbad}
-.hint{padding:10px var(--pad);font-size:14px;background:#ffffff0e;border-top:1px solid #ffffff2a;color:#e7f3ee}
-#hint.warn{color:#ffdfae}
-#area{white-space:nowrap;font-weight:600}
 .details-title{margin-bottom:10px}
 table{width:100%;text-align:left;border-collapse:collapse;table-layout:fixed}
 th,td{padding:9px 0;border-bottom:1px solid #e6eeeb;overflow-wrap:anywhere}
@@ -580,11 +569,6 @@ summary{font-weight:bold;color:var(--ink);font-size:14px}
   .panel{padding:14px var(--pad)}
   header{margin-bottom:12px}
   .grid{gap:10px}
-  .numbers{grid-template-columns:1fr 1fr;gap:10px 0;padding:14px var(--pad)}
-  .amount:first-child{grid-column:1/-1;display:flex;align-items:baseline;gap:2px 10px;flex-wrap:wrap;border-bottom:1px solid #ffffff38;padding-bottom:8px}
-  .amount:nth-child(2){padding-left:0;border:0}
-  .amount:first-child b{font-size:28px}
-  .hint{flex-wrap:wrap;gap:3px 12px;font-size:13px}
   #entry{padding-top:16px;padding-bottom:12px}
   .control input,.control select{font-size:17px;padding-left:46px;padding-right:30px}
   .price input{font-size:19px;padding-right:43px}
@@ -614,15 +598,8 @@ summary{font-weight:bold;color:var(--ink);font-size:14px}
   .price input{font-size:clamp(16px,4.5vw,20px);height:44px;padding:0 5px}
   .price input::placeholder{font-size:13px}
   .actions{width:100%;justify-content:space-between}
-  .amount:first-child{display:grid;grid-template-columns:1fr 1fr;gap:0}
-  .amount:first-child span{grid-column:1/-1}
-  .amount:first-child small{text-align:right}
-  .amount b{font-size:19px}
-  .amount span,.amount small{font-size:13px}
-  .amount:first-child b{font-size:26px}
   .toolbar{gap:1px 10px}
   .toolbar button{font-size:13px}
-  #summary{margin:12px 0}
   .details-title{margin-bottom:4px}
   thead{display:none}
   tr{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:1px 6px;border-bottom:1px solid #e0eae6;padding:8px 0}
@@ -638,9 +615,6 @@ summary{font-weight:bold;color:var(--ink);font-size:14px}
   .grid{gap:5px}
   .home{font-size:14px}
   .home svg{width:15px;height:15px}
-  .amount small{font-size:12px}
-  .amount:first-child b{font-size:23px}
-  .amount b{font-size:17px}
 }
 @page{size:A4;margin:12mm}
 @media print{
@@ -648,10 +622,7 @@ summary{font-weight:bold;color:var(--ink);font-size:14px}
   main{padding:0}header{margin-bottom:8px}header h1{font-size:20px}
   button,.reveal,footer details{display:none!important}
   .panel,#summary{box-shadow:none;padding:8px 12px;border:1px solid #abbab5;break-inside:avoid;margin:6px 0}
-  .numbers{padding:6px 0}
   #summary,#summary *{color:black!important;background:white}
-  .hint{padding:5px 0}
-  .amount b,.amount:first-child b{font-size:20px}
   .control input,.control select{font-size:15px;height:30px;background:white}
   .control.pair::after{display:none}
   .toolbar{margin:4px 0;padding-top:4px}
@@ -705,8 +676,6 @@ header p{font-size:13px}
   #pick-room{font-size:13px;padding:7px 8px;gap:3px}
   .balance{width:100%}
   #settings{grid-template-columns:1fr}
-  .amount:first-child{grid-template-columns:auto 1fr}
-  .amount:first-child small{overflow-wrap:anywhere}
 }
 @media(max-width:375px){
   #pick-room{padding-inline:6px}
@@ -714,8 +683,6 @@ header p{font-size:13px}
   #picked-detail{font-size:11px}
   .price input{font-size:16px}
   .toolbar .balance{font-size:12px}
-  .amount:first-child b{font-size:21px}
-  .amount small{overflow-wrap:anywhere}
 }
 @media print{
   main{padding:0}
@@ -724,6 +691,76 @@ header p{font-size:13px}
   header{margin-bottom:5px}
   #entry{padding-top:8px}
 }
+#summary{margin:15px 0;background:#104842;color:white;border-radius:16px;overflow:hidden;--divider:1px solid #ffffff36;--accent:#e1f7b8;--amber:#ffda9d}
+.numbers{display:grid;grid-template-columns:1fr 1.04fr 1fr;align-items:stretch;padding:20px var(--pad)}
+.numbers>div{display:flex;flex-direction:column;justify-content:space-between;gap:4px;min-width:0}
+.numbers>div+div{border-left:var(--divider);padding-left:clamp(16px,2.6vw,32px)}
+.numbers>div:not(:last-child){padding-right:14px}
+.amount span,.quota-title{font-size:15px;color:#d9eee7}
+.amount b,#quotaDelta{font:700 clamp(24px,3.05vw,33px)/1.32 "Segoe UI",Arial,"Microsoft YaHei",sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere}
+#totalBox b{color:var(--accent)}
+#quotaDelta{font-size:clamp(22px,2.65vw,29px)}
+.amount small,.quota-used small{font-size:14px;color:#e2f1ed;overflow-wrap:anywhere}
+.amount.negative b,#quotaBox.over #quotaDelta,#excessBox.over strong{color:var(--amber)}
+.quota-title,.quota-used{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#quotaStatus{border-radius:5px;padding:1px 7px;background:#d7efc9;color:#154937;font-size:12px;font-weight:600}
+#quotaBox.over #quotaStatus{background:#ffe0b6;color:#66380d}
+#quotaStatus:empty{display:none}
+.meter{border-radius:5px;overflow:hidden;background:#ffffff33;height:6px;flex:1;max-width:112px}
+.meter i{display:block;height:100%;background:#bcdf9a;border-radius:5px}
+.costs{display:grid;grid-template-columns:.77fr 1fr 1.15fr 1fr;gap:10px;background:#ffffff0c;border-top:var(--divider);padding:13px var(--pad)}
+.costs>div{display:flex;gap:2px 8px;flex-direction:column;align-items:start;min-width:0}
+.costs span{color:#c5e3d9;font-size:13px}
+.costs strong{font-size:16px;font-weight:600;color:#fff;overflow-wrap:anywhere}
+#hint{border-top:var(--divider);font-size:13px;padding:10px var(--pad);color:#e7f3ee}
+#hint.warn{color:#ffdfae}
+@media(max-width:900px){
+  .numbers{padding-block:16px}
+  .numbers>div+div{padding-left:14px}
+  .amount span,.quota-title{font-size:14px}
+  .costs strong{font-size:14px}
+  .amount small,.quota-used small{font-size:13px}
+}
+@media(max-width:720px){
+  #summary{margin:12px 0}
+  .numbers{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 0;padding:15px var(--pad)}
+  #netBox{grid-row:1;grid-column:2}
+  .numbers #quotaBox{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 8px;border-left:0;border-top:var(--divider);padding:12px 0 0}
+  .quota-used{grid-column:1/-1;flex-wrap:nowrap;gap:12px}
+  .meter{max-width:none}
+  #quotaDelta{font-size:19px}
+  .costs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 0;padding-block:12px}
+  .costs>div:nth-child(even){padding-left:14px}
+  .numbers>div:not(:last-child){padding-right:6px}
+  .numbers .amount{gap:2px}
+  .amount b{font-size:clamp(19px,5.45vw,25px)}
+}
+@media(max-width:450px){
+  .amount span,.quota-title{font-size:13px}
+  .costs span,.amount small,.quota-used small{font-size:12px}
+  #quotaStatus{padding:1px 5px;font-size:11px}
+  .quota-title{gap:5px}
+  #quotaDelta{font-size:16px}
+  .costs strong{font-size:14px}
+  .numbers>div+div,.costs>div:nth-child(even){padding-left:10px}
+}
+@media(max-width:365px){
+  .amount b{font-size:17px}
+  .costs strong,.quota-title{font-size:12px}
+  #quotaDelta{font-size:14px}
+  .quota-title{gap:3px}
+}
+@media print{
+  #summary{--divider:1px solid #b7c3be}
+  .costs{padding:5px 0}
+  .costs strong,.costs span,.quota-used small,.quota-title,.amount span,.amount small,#hint{font-size:11px}
+  #hint{padding:4px 0}
+  .numbers .amount b,#quotaDelta{font-size:17px}
+  .meter{display:none}
+  #quotaStatus{padding:0}
+}
+@media(min-width:686px) and (max-width:810px){.control input,.control select{font-size:16px;padding-left:42px}.price input{padding-right:40px}.control select{padding-right:41px}}
+@media(max-width:375px){.control select{padding-left:4px;padding-right:18px}.control.pair::after{right:7px}.price input{padding-inline:4px}}
 </style>
 <main>
 <header>
@@ -739,14 +776,14 @@ header p{font-size:13px}
     <h2 class="home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17m0-11h4v11M9 7h.5M12 7h.5M9 11h.5M12 11h.5M9 21v-5h3v5"/></svg>期房一</h2>
     <h2 class="home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17m0-11h4v11M9 7h.5M12 7h.5M9 11h.5M12 11h.5M9 21v-5h3v5"/></svg>期房二</h2>
     <h2 class="home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 21v-7h4v7"/></svg>现房</h2>
-    <label class="control price"><span class="caption">单价</span><input id="b" aria-label="期房一单价" inputmode="decimal" enterkeyhint="next" value="4410" placeholder="输入单价" autocomplete="off"><span class="unit">元/㎡</span></label>
-    <label class="control price"><span class="caption">单价</span><input id="d" aria-label="期房二单价" inputmode="decimal" enterkeyhint="next" value="4410" placeholder="输入单价" autocomplete="off"><span class="unit">元/㎡</span></label>
-    <label class="control price"><span class="caption">单价</span><input id="p" aria-label="现房单价" inputmode="decimal" enterkeyhint="done" value="4110" placeholder="输入单价" autocomplete="off"><span class="unit">元/㎡</span></label>
-    <label class="control pair"><span class="caption">面积</span><select id="a" aria-label="期房一面积" aria-description="两套期房面积联动，合计180平方米">
-      <option>55</option><option>75</option><option selected>90</option><option>105</option><option>125</option>
+    <label class="control price"><span class="caption">单价</span><input id="b" aria-label="期房一单价" inputmode="decimal" enterkeyhint="next" value="4410.00" placeholder="输入单价" autocomplete="off"><span class="unit">元/㎡</span></label>
+    <label class="control price"><span class="caption">单价</span><input id="d" aria-label="期房二单价" inputmode="decimal" enterkeyhint="next" value="4410.00" placeholder="输入单价" autocomplete="off"><span class="unit">元/㎡</span></label>
+    <label class="control price"><span class="caption">单价</span><input id="p" aria-label="现房单价" inputmode="decimal" enterkeyhint="done" value="4110.00" placeholder="输入单价" autocomplete="off"><span class="unit">元/㎡</span></label>
+    <label class="control pair"><span class="caption">面积</span><select id="a" aria-label="期房一面积" aria-description="两套期房面积联动，合计180.00平方米">
+      <option value="55">55.00</option><option value="75">75.00</option><option value="90" selected>90.00</option><option value="105">105.00</option><option value="125">125.00</option>
     </select><span class="unit">㎡</span></label>
-    <label class="control pair"><span class="caption">面积</span><select id="c" aria-label="期房二面积" aria-description="两套期房面积联动，合计180平方米">
-      <option>55</option><option>75</option><option selected>90</option><option>105</option><option>125</option>
+    <label class="control pair"><span class="caption">面积</span><select id="c" aria-label="期房二面积" aria-description="两套期房面积联动，合计180.00平方米">
+      <option value="55">55.00</option><option value="75">75.00</option><option value="90" selected>90.00</option><option value="105">105.00</option><option value="125">125.00</option>
     </select><span class="unit">㎡</span></label>
     <label class="control"><span class="caption">面积</span><input id="s" aria-label="现房面积" inputmode="decimal" value="79.26" autocomplete="off"><span class="unit">㎡</span></label>
   </div>
@@ -759,17 +796,17 @@ header p{font-size:13px}
   </div>
   <p id="example-tip">期房单价和补偿金额初始为示例，请按实际情况调整。输入内容只在当前浏览器内使用。</p>
   <div class="reveal grid duo" id="settings" hidden>
-    <label>房屋货币补偿（万元）<input id="base" inputmode="decimal" value="100" autocomplete="off"></label>
-    <label>可抵扣的其他补偿（万元）<input id="cash" inputmode="decimal" value="30" autocomplete="off"></label>
+    <label>房屋货币补偿（万元）<input id="base" inputmode="decimal" value="100.00" autocomplete="off"></label>
+    <label>可抵扣的其他补偿（万元）<input id="cash" inputmode="decimal" value="30.00" autocomplete="off"></label>
   </div>
   <div class="reveal" id="samples" hidden>
     <label>整套示例（替换面积和单价，保留补偿金额）<select id="plan">
-      <option>明白纸示例 · 90 + 90 + 79.26 ㎡</option>
-      <option>两套同层三房 · 90 + 90 + 82.31 ㎡</option>
-      <option>五楼与六楼 · 105 + 75 + 75.53 ㎡</option>
-      <option>大三房配一房 · 125 + 55 + 88.79 ㎡</option>
-      <option>三套均在一楼 · 105 + 75 + 92.73 ㎡</option>
-      <option>多留现金 · 90 + 90 + 59.73 ㎡</option>
+      <option>明白纸示例 · 90.00 + 90.00 + 79.26 ㎡</option>
+      <option>两套同层三房 · 90.00 + 90.00 + 82.31 ㎡</option>
+      <option>五楼与六楼 · 105.00 + 75.00 + 75.53 ㎡</option>
+      <option>大三房配一房 · 125.00 + 55.00 + 88.79 ㎡</option>
+      <option>三套均在一楼 · 105.00 + 75.00 + 92.73 ㎡</option>
+      <option>多留现金 · 90.00 + 90.00 + 59.73 ㎡</option>
       <option disabled>自行搭配</option>
     </select></label>
     <div class="grid duo">
@@ -781,11 +818,21 @@ header p{font-size:13px}
 </section>
 <section id="summary" aria-label="测算结果" aria-live="polite" aria-atomic="true">
   <div class="numbers">
-    <div class="amount"><span>三套总房款</span><b id="total"></b><small id="totalYuan"></small></div>
-    <div class="amount"><span>超面积房款</span><b id="pay"></b><small id="payYuan"></small></div>
-    <div class="amount" id="netBox"><span id="netLabel">抵扣后结余</span><b id="net"></b><small id="netYuan"></small></div>
+    <div class="amount" id="totalBox"><span>三套总房款</span><b id="total"></b><small id="totalYuan"></small></div>
+    <div id="quotaBox">
+      <div class="quota-title">优惠面积 30.00 ㎡ <span id="quotaStatus"></span></div>
+      <b id="quotaDelta"></b>
+      <div class="quota-used"><small id="quotaUsed"></small><span class="meter" aria-hidden="true"><i id="quotaFill"></i></span></div>
+    </div>
+    <div class="amount" id="netBox"><span id="netLabel">购房后结余</span><b id="net"></b><small id="netYuan"></small></div>
   </div>
-  <div class="hint"><span id="area"></span><span id="hint"></span></div>
+  <div class="costs">
+    <div><span>三套总面积</span><strong id="area"></strong></div>
+    <div><span>优惠价房款</span><strong id="discountCost"></strong></div>
+    <div id="excessBox"><span>超出优惠部分房款</span><strong id="excessCost"></strong></div>
+    <div><span>超面积房款合计</span><strong id="payYuan"></strong></div>
+  </div>
+  <p id="hint" hidden></p>
 </section>
 <section class="panel" aria-labelledby="detailTitle">
   <div class="details-title"><h2 id="detailTitle">房款明细</h2><small>金额单位为元</small></div>
@@ -798,8 +845,8 @@ header p{font-size:13px}
 <footer>
   <p>本页仅估算购房款。奖励和过渡费未另计，契税、维修资金、物业费等另付。期房交付时按实测面积结算，多退少补。</p>
   <details><summary>计价规则与资料来源</summary>
-    <p>房屋货币补偿先用于期房，余额按现房单价折算应安置面积。装修等其他补偿只抵扣超面积房款。每户最多 30 ㎡ 享受优惠价，未用足不增配。</p>
-    <p>两套期房面积联动，合计 180 ㎡。现房按南大、大场标准测算，每平方米优惠价 5,250 元，超过优惠面积部分为 39,000 元。</p>
+    <p>房屋货币补偿先用于期房，余额按现房单价折算应安置面积。装修等其他补偿只抵扣超面积房款。每户最多 30.00 ㎡ 享受优惠价，未用足不增配。</p>
+    <p>两套期房面积联动，合计 180.00 ㎡。现房按南大、大场标准测算，每平方米优惠价 5,250.00 元，超过优惠面积部分为 39,000.00 元。</p>
     <p>依据《老房换新房 怎么算？》第 1 页、大场镇 2026 年 12 月 13 日选房购房及签约搬迁办法第 3–6、8–9 页及 2026 年 12 月 10 日两份一房一价表。示例房号不代表实时余房，具体搭配及相邻靠档以现场审核为准。本页不适用“女儿房”。</p>
   </details>
 </footer>
@@ -1609,11 +1656,11 @@ root.append(lookup('quote-template').content.cloneNode(true));
 const el = id => root.getElementById(id);
 let chosen=null;
 const F=[
-['90 + 90 ㎡ · 明白纸均价',90,4410,90,4410,'明白纸按均价估算，两套拆分仅示意'],
-['90 + 90 ㎡ · 同层',90,4394.92,90,4394.92,'1幢1号402室、403室（期房表第4页）'],
-['105 + 75 ㎡ · 两套五楼',105,4409.92,75,4334.92,'5幢8号502室、3幢5号502室（期房表第11、7页）'],
-['125 + 55 ㎡ · 二楼、三楼',125,4299.92,55,4324.92,'20幢28号202室、2幢2号302室（期房表第25、4页）'],
-['105 + 75 ㎡ · 两套一楼',105,4309.92,75,4244.92,'11幢15号102室、3幢5号102室（期房表第16、7页）']
+['90.00 + 90.00 ㎡ · 明白纸均价',90,4410,90,4410,'明白纸按均价估算，两套拆分仅示意'],
+['90.00 + 90.00 ㎡ · 同层',90,4394.92,90,4394.92,'1幢1号402室、403室（期房表第4页）'],
+['105.00 + 75.00 ㎡ · 两套五楼',105,4409.92,75,4334.92,'5幢8号502室、3幢5号502室（期房表第11、7页）'],
+['125.00 + 55.00 ㎡ · 二楼、三楼',125,4299.92,55,4324.92,'20幢28号202室、2幢2号302室（期房表第25、4页）'],
+['105.00 + 75.00 ㎡ · 两套一楼',105,4309.92,75,4244.92,'11幢15号102室、3幢5号102室（期房表第16、7页）']
 ];
 const H=[
 ['乾康苑 79.26 ㎡ · 两房',79.26,4110,'乾康苑2幢3号103室（现房表第20页）'],
@@ -1631,8 +1678,6 @@ const draftKey = 'guanlan-watchowner:quote-v1';
 const fmt = n => n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const money = n => fmt(n)+' 元';
 const sqm = n => fmt(n)+' ㎡';
-// 折算面积只在显示时取舍，保证高价部分也能按明细近似复核到分。
-const detailArea = n => n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:8})+' ㎡';
 const rate = n => fmt(n)+' 元/㎡';
 function number(id) {
   const s = el(id).value.normalize('NFKC').trim();
@@ -1683,14 +1728,14 @@ function initMenu(id,items) {
 function setFuture(i) {
   const [,a,b,,d] = F[i];
   el('a').value = a;
-  el('b').value = b;
-  el('d').value = d;
+  el('b').value = inputFormat.format(b);
+  el('d').value = inputFormat.format(d);
 }
 function setSpot(i) {
   chosen=null;
   const [,s,p] = H[i];
-  el('s').value = s;
-  el('p').value = p;
+  el('s').value = inputFormat.format(s);
+  el('p').value = inputFormat.format(p);
 }
 function syncExample(a,b,c,d,s,p) {
   const i = F.findIndex(r=>r[1]===a && r[2]===b && r[3]===c && r[4]===d);
@@ -1709,11 +1754,31 @@ function syncExample(a,b,c,d,s,p) {
   }
   el('source').textContent = refs.join(' · ');
 }
+const inputFormat = new Intl.NumberFormat('zh-CN',{useGrouping:false,minimumFractionDigits:2,maximumFractionDigits:2});
+function formatField(id) {
+  const n = number(id);
+  if(Number.isFinite(n) && n<1e9) el(id).value=inputFormat.format(n);
+}
+function renderQuota(result) {
+  const ready=!!result, over=ready && result.v>0;
+  el('quotaBox').classList.toggle('over',over);
+  el('excessBox').classList.toggle('over',over);
+  el('quotaStatus').textContent = !ready ? '' : over ? '已用满' : result.remaining>0 ? '未用满' : '刚好用满';
+  el('quotaUsed').textContent = ready ? '已用 '+sqm(result.u) : '待测算';
+  el('quotaFill').style.width = (ready ? result.u/limit*100 : 0)+'%';
+  const delta=ready ? (over ? result.v : result.remaining) : 0;
+  const shown=delta>0 && delta<0.005 ? '不足 0.01 ㎡' : sqm(delta);
+  el('quotaDelta').textContent = ready ? (result.remaining>0 ? '剩余 ' : '超出 ')+shown : '—';
+  el('discountCost').textContent = ready ? money(result.discountCost) : '—';
+  el('excessCost').textContent = ready ? money(result.excessCost) : '—';
+  el('payYuan').textContent = ready ? money(result.pay) : '—';
+}
 function displayMoney(id, n) {
   el(id).textContent = n==null ? '—' : fmt(n/10000)+' 万元';
   el(id+'Yuan').textContent = n==null ? '' : money(n);
 }
-function hint(message, warn=false) {
+function hint(message='', warn=false) {
+  el('hint').hidden = !message;
   el('hint').textContent = message;
   el('hint').className = warn ? 'warn' : '';
 }
@@ -1722,21 +1787,27 @@ function detail(item,formula,result,style='') {
   row.className = style;
   for (const value of [item,formula,result]) row.insertCell().textContent=value;
 }
+const limit=30, tolerance=1e-8;
 function calculate({base,cash,a,b,c,d,s,p}) {
-  const first = a*b, second = c*d, future = first+second;
-  const left = base*10000-future;
-  if (left < -1e-7) return {first,second,future,left};
-  const low = 5250, high = 39000;
-  const cover = Math.max(0,left)/p;
-  const usedArea = Math.min(s,cover);
-  const exchanged = Math.min(s*p,Math.max(0,left));
-  const extra = Math.max(0,s-usedArea);
-  const u = Math.min(30,extra), v = Math.max(0,extra-30);
-  const pay = u*low + v*high;
-  const spot = exchanged + pay;
-  const total = future + spot;
-  const net = cash*10000 - pay;
-  return {first,second,future,left,low,high,cover,usedArea,exchanged,extra,u,v,pay,spot,total,net};
+  const first=a*b, second=c*d, future=first+second;
+  const left=base*10000-future;
+  if(left < -tolerance) return {first,second,future,left};
+  const low=5250, high=39000;
+  const cover=Math.max(0,left)/p;
+  const usedArea=Math.min(s,cover);
+  const exchanged=Math.min(s*p,Math.max(0,left));
+  // 折算面积保留原精度，只有在边界处处理浮点误差。
+  const difference=s-usedArea;
+  const extra=difference<tolerance ? 0 : Math.abs(difference-limit)<tolerance ? limit : difference;
+  const u=Math.min(limit,extra), v=Math.max(0,extra-limit), remaining=limit-u;
+  const discountCost=u*low, excessCost=v*high;
+  const pay=discountCost+excessCost;
+  const spot=exchanged+pay, total=future+spot;
+  const unused=Math.max(0,left-exchanged);
+  const funds=base*10000+cash*10000;
+  const net=funds-total;
+  return {first,second,future,left,low,high,cover,usedArea,exchanged,extra,u,v,remaining,
+          discountCost,excessCost,pay,spot,total,unused,funds,net};
 }
 function render() {
   if(chosen && (number("s")!==chosen.area/100 || number("p")!==chosen.price/100)) chosen=null;
@@ -1753,17 +1824,19 @@ function render() {
     if (!ok) invalid.push(id);
   }
   const {base,cash,b,d,s,p} = values;
-  el('baseLabel').textContent = '房屋补偿 '+(base || '—')+' 万元';
-  el('cashLabel').textContent = '其他补偿 '+(isNaN(cash)?'—':cash)+' 万元';
-  el('area').textContent = s ? '共 '+sqm(a+c+s) : '面积待填';
+  el('baseLabel').textContent = '房屋补偿 '+(base ? fmt(base) : '—')+' 万元';
+  el('cashLabel').textContent = '其他补偿 '+(isNaN(cash)?'—':fmt(cash))+' 万元';
+  el('area').textContent = s ? sqm(a+c+s) : '—';
   syncExample(a,b,c,d,s,p);
   el('rows').replaceChildren();
   el('notes').textContent = '';
   el('netBox').classList.remove('negative');
-  el('netLabel').textContent = '抵扣后结余';
-  for (const id of ['total','pay','net']) displayMoney(id,null);
-  detail('期房一',a+' ㎡ × '+(b?rate(b):'待填单价'),b?money(a*b):'—');
-  detail('期房二',c+' ㎡ × '+(d?rate(d):'待填单价'),d?money(c*d):'—');
+  el('netLabel').textContent = '购房后结余';
+  hint();
+  renderQuota(null);
+  for (const id of ['total','net']) displayMoney(id,null);
+  detail('期房一',sqm(a)+' × '+(b?rate(b):'待填单价'),b?money(a*b):'—');
+  detail('期房二',sqm(c)+' × '+(d?rate(d):'待填单价'),d?money(c*d):'—');
   detail('两套期房合计','期房一 + 期房二',b&&d?money(a*b+c*d):'—','subtotal');
   if (invalid.some(id=>id!=='cash')) {
     const ids = invalid.filter(id=>id!=='cash');
@@ -1772,41 +1845,52 @@ function render() {
     detail('现房',(s?sqm(s):'面积待填')+' · '+(p?rate(p):'单价待填'),'待测算');
     return;
   }
-  const {future,left,low,high,cover,usedArea,exchanged,extra,u,v,pay,spot,total,net} = calculate(values);
-  if (left < -1e-7) {
+  const result=calculate(values);
+  const {future,left,low,high,cover,usedArea,exchanged,extra,u,v,remaining,discountCost,excessCost,pay,spot,total,unused,funds,net}=result;
+  if(left < -tolerance) {
     hint('期房款已超过房屋补偿，需先确认期房超面积计价方式。',true);
     detail('期房超出金额','两套期房合计 − 房屋补偿',money(-left));
     return;
   }
-  const unused = left-exchanged > 1e-7;
+  renderQuota(result);
   displayMoney('total',total);
-  displayMoney('pay',pay);
-  if (Number.isFinite(net)) {
-    const debt = net < -1e-7;
-    el('netLabel').textContent = debt ? '抵扣后仍需自付' : '抵扣后结余';
+  const hasUnused=unused>tolerance;
+  const debt=net <= -0.005;
+  if(Number.isFinite(net)){
+    el('netLabel').textContent = debt ? '购房后仍需补付' : hasUnused ? '购房后账面结余' : '购房后结余';
     el('netBox').classList.toggle('negative',debt);
     displayMoney('net',Math.abs(net));
   }
-  if (invalid.includes('cash')) hint('请在“调整补偿”中填写其他补偿，可填 0。',true);
-  else if (unused) hint('尚有 '+money(left-exchanged)+' 调换额度未用，未计入结余，请现场确认。',true);
-  else if (v>40+1e-7) hint('高价部分为 '+sqm(v)+'，超过原则上限 40 ㎡，仅作试算。',true);
-  else if (v>5+1e-7) hint('超过优惠上限 '+sqm(v)+'，须四方一事一议审核。',true);
-  else if (v>1e-7) hint('超过优惠上限 '+sqm(v)+'，需专项工作组审核。',true);
-  else hint('超面积 '+sqm(extra)+'，均按优惠价 '+rate(low)+' 计算。');
-  detail('剩余调换金额',money(base*10000)+' − '+money(future),money(Math.max(0,left)));
-  detail('现房可调换面积',money(Math.max(0,left))+' ÷ '+rate(p),detailArea(cover));
-  detail('现房调换款',detailArea(usedArea)+' × '+rate(p),money(exchanged));
-  detail('现房超出面积',detailArea(s)+' − '+detailArea(usedArea),detailArea(extra));
-  detail('优惠价部分',detailArea(u)+' × '+rate(low),money(u*low));
-  detail('高价部分',detailArea(v)+' × '+rate(high),money(v*high));
-  detail('超面积房款','优惠价部分 + 高价部分',money(pay));
-  detail('现房合计','现房调换款 + 超面积房款',money(spot),'subtotal');
-  detail('三套总房款',money(future)+' + '+money(spot),money(total),'grand');
-  if (unused) detail('未用调换额度','剩余调换金额 − 现房调换款',money(left-exchanged));
-  if (Number.isFinite(net)) {
-    detail(el('netLabel').textContent,net < -1e-7 ? money(pay)+' − '+money(cash*10000) : money(cash*10000)+' − '+money(pay),money(Math.abs(net)),'subtotal');
+  const messages=[];
+  if(invalid.includes('cash')) messages.push('请在“调整补偿”中填写其他补偿，可填 0.00 万元。');
+  if(hasUnused) {
+    messages.push('未用调换额度 '+money(unused)+' 能否兑现需现场确认。'+(Number.isFinite(cash)?'扣除该额度后，现金结余为 '+money(cash*10000-pay)+'。':''));
   }
-  el('notes').textContent = '现房超面积部分单独分档计价。折算面积按未取整的数值计算，明细最多显示 8 位小数，金额显示到分。';
+  if(v>40+tolerance) messages.push('超出面积已超过 40.00 ㎡ 的原则上限，仅作试算。');
+  else if(v>5+tolerance) messages.push('超出优惠部分按 '+rate(high)+' 测算，须四方一事一议审核。');
+  else if(v>0) messages.push('超出优惠部分按 '+rate(high)+' 测算，需专项工作组审核。');
+  hint(messages.join(' '),messages.length>0);
+  detail('剩余调换金额',money(base*10000)+' − '+money(future),money(Math.max(0,left)));
+  detail('现房可调换面积',money(Math.max(0,left))+' ÷ '+rate(p),sqm(cover));
+  detail('现房调换款',sqm(usedArea)+' × '+rate(p),money(exchanged));
+  detail('现房超出面积',sqm(s)+' − '+sqm(usedArea),sqm(extra));
+  detail('已用优惠面积','现房超出面积中不超过 '+sqm(limit)+' 的部分',sqm(u));
+  detail('剩余优惠面积',sqm(limit)+' − '+sqm(u),sqm(remaining));
+  detail('超出优惠面积',sqm(extra)+' − '+sqm(u),sqm(v));
+  detail('优惠价房款',sqm(u)+' × '+rate(low),money(discountCost));
+  detail('超出优惠部分房款',sqm(v)+' × '+rate(high),money(excessCost));
+  detail('超面积房款合计','优惠价房款 + 超出优惠部分房款',money(pay),'subtotal');
+  detail('现房合计','现房调换款 + 超面积房款合计',money(spot),'subtotal');
+  detail('三套总房款',money(future)+' + '+money(spot),money(total),'grand');
+  if(Number.isFinite(net)){
+    detail('补偿合计',money(base*10000)+' + '+money(cash*10000),money(funds));
+    detail(el('netLabel').textContent,debt ? money(total)+' − '+money(funds) : money(funds)+' − '+money(total),money(Math.abs(net)),'subtotal');
+  }
+  if(hasUnused) {
+    detail('未用调换额度','剩余调换金额 − 现房调换款',money(unused));
+    if(Number.isFinite(net)) detail('扣除未用额度后结余','购房后账面结余 − 未用调换额度',money(net-unused),'subtotal');
+  }
+  el('notes').textContent = '购房后结余 = 房屋补偿 + 其他补偿 − 三套总房款。面积、单价和金额均显示两位小数，房款按未取整的折算面积计算。';
 }
 initMenu('future',F);
 initMenu('spot',H);
@@ -1832,6 +1916,7 @@ for (const id of fields) {
   if (field.tagName==='SELECT') field.onchange=render;
   else {
     field.oninput=render;
+    field.onblur=()=>{formatField(id);render()};
     field.onfocus=()=>field.select();
     field.onkeydown=event=>{
       if (event.key!=='Enter' || event.isComposing) return;
@@ -1855,6 +1940,7 @@ el('clear').onclick = () => {
 el('print').onclick = () => window.print();
 el('pick-room').onclick = () => navigate(false);
 restoreDraft();
+for(const id of Object.keys(captions)) formatField(id);
 render();
 
 return {applyHome};
