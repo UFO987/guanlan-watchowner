@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>瑞秀雅苑 · 现房查询</title>
+<meta name="description" content="瑞秀雅苑现房查询。按建筑面积、楼号和楼层组合筛选，查看房源套数、室号、单价和楼栋分布。">
+<style>
+:root{color-scheme:light;--ink:#193831;--sub:#58716b;--teal:#006958;--dark:#075247;--line:#e2ebe7;--soft:#f1f7f4;--radius:16px;--pad:25px;--bar:92px}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f4;color:var(--ink);font:15px/1.5 "Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p,fieldset{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px;flex:none;margin:0;cursor:pointer}
+[hidden]{display:none!important}
+button{background:transparent;border:0;padding:0}
+button,input,summary,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid #39a897;outline-offset:3px}
+svg{display:block}
+.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+.wrap{max-width:1152px;margin:auto;padding:24px 26px 38px}
+.hero{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(111deg,#073e38 0%,#09564d 48%,#287565 100%);color:white;border-radius:18px;padding:24px 32px 25px}
+.hero-art{position:absolute;height:100%;width:auto;right:0;bottom:0;z-index:-1}
+h1,.profile,.title-row,.actions,.btn,.side-title,.toolbar,.stats,.close,.dialog-head,.tag,.source,.choice{display:flex;align-items:center}
+h1{font-size:34px;letter-spacing:.04em;line-height:1.4;gap:15px;font-weight:700}
+.tag{font-size:13px;line-height:1.4;letter-spacing:.05em;font-weight:500;border:1px solid #bce2d34a;background:#c8f7e214;color:#ecfff6;gap:6px;border-radius:6px;padding:4px 10px}
+.profile{gap:14px;color:#def2ea;font-size:14px;margin-top:8px}
+.profile b{color:white;font-weight:600;font-size:16px;margin-right:4px}
+.profile i{width:1px;height:12px;background:#ffffff47}
+main{display:grid;grid-template-columns:278px minmax(0,1fr);align-items:start;gap:20px;margin-top:20px}
+.panel{background:#fff;box-shadow:0 2px 5px #16443504,0 6px 18px #27413704;border:1px solid #e0e9e5;border-radius:var(--radius)}
+aside{position:sticky;top:14px;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#bfd6cd transparent}
+.area-panel{padding:0 12px 12px}
+.side-title{padding:19px 13px 14px;justify-content:space-between}
+h2{font-size:18px;font-weight:650;line-height:1.45}
+.side-title h2{font-size:16px}
+.side-title span{font-size:13px;color:var(--sub);font-weight:400}
+fieldset{padding:0;min-width:0;border:0}
+.choice{display:grid;grid-template-columns:17px 54px 1fr 36px;gap:9px;cursor:pointer;padding:0 13px;min-height:clamp(37px,4.65vh,45px);border-radius:9px;font-size:16px;font-weight:550;transition:background-color .12s}
+.choice+.choice{margin-top:2px}
+.choice:first-of-type{margin-bottom:7px;grid-template-columns:17px 1fr auto;font-size:15px}
+.choice:has(:focus-visible){outline:3px solid #4caf9f;outline-offset:1px}
+.choice:hover{background:#f1f7f4}
+.choice .num{text-align:right;font-size:15px;font-weight:500;color:#415f58}
+.track{height:5px;display:block;background:#edf3f0;overflow:hidden;border-radius:10px}
+.track i{border-radius:10px;background:#86bdac;height:100%;display:block}
+.choice:has(:checked){background:#e3f4ed;color:var(--dark)}
+.choice:has(:checked) .num{color:var(--teal);font-weight:650}
+.choice:has(:checked) .track{background:#cee6dc}
+.choice:has(:checked) .track i{background:#32947b}
+.choice:first-of-type:has(:checked){background:var(--teal);color:white}
+.choice:first-of-type:has(:checked) .num{color:white}
+.choice:first-of-type input{accent-color:#e0fff1}
+.source{font-size:12px;gap:5px;line-height:1.75;color:var(--sub);justify-content:center;margin:11px auto 3px}
+.source svg{width:14px;height:14px}
+.source:hover{text-decoration:underline;color:var(--teal)}
+.results{min-width:0}
+.sticky{position:sticky;top:0;z-index:3;background:white;border-radius:var(--radius) var(--radius) 0 0}
+.toolbar{justify-content:space-between;gap:8px;padding:0 var(--pad);background:#fff;border-radius:var(--radius) var(--radius) 0 0;height:var(--bar)}
+.title-row{gap:12px}
+.title-row h2{font-size:19px}
+.count{display:inline-flex;align-items:baseline;font-size:14px;gap:3px;font-weight:500;color:var(--teal)}
+.count b{font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.stats{color:var(--sub);font-size:13px;margin-top:5px;gap:6px;flex-wrap:wrap}
+#range{font-weight:500;color:#38584f;font-size:14px}
+.actions{gap:10px}
+.btn{padding:0 13px;border-radius:8px;gap:7px;height:37px;border:1px solid #cdded8;color:var(--dark);font-size:14px;font-weight:500;background:white;white-space:nowrap;justify-content:center}
+.btn:hover{background:#f1f8f5;border-color:#9bbfb5}
+.btn.strong{background:var(--teal);color:white;border-color:var(--teal)}
+.btn.strong:hover{background:#035548}
+.mobile-filter,.mobile-tools,.print-title,#mobile-count{display:none}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;white-space:nowrap;table-layout:fixed;font-size:16px}
+th,td{padding:0 10px}
+th{position:sticky;top:var(--offset,var(--bar));z-index:2;height:45px;font-size:13px;color:#4b665f;background:#eff5f2;font-weight:500;border-bottom:1px solid var(--line)}
+th:last-child{color:var(--teal);font-weight:600}
+th .icon{display:inline-block;vertical-align:-3px;stroke-width:2.2;width:16px;height:16px;margin-left:2px}
+tr>*:first-child{width:10%;text-align:center;padding-left:14px}
+tr>*:nth-child(2){width:18%}
+tr>*:nth-child(3){width:14%}
+tr>*:nth-child(4){width:14%}
+tr>*:nth-child(5){width:19%;text-align:right}
+tr>*:last-child{width:25%;text-align:right;padding-right:var(--pad)}
+td{height:51px;border-bottom:1px solid #e8eeeb}
+tbody tr:last-child td{border:0}
+tbody td:first-child{color:#738880;font-size:13px}
+td:nth-child(2){font-weight:600}
+td:last-child{font-weight:650;letter-spacing:.01em;color:var(--teal);font-size:17px}
+tbody tr:hover{background:#f2faf6}
+tbody tr:last-child td:first-child{border-radius:0 0 0 16px}
+tbody tr:last-child td:last-child{border-radius:0 0 16px 0}
+.end{padding:18px 10px 0;text-align:center;color:var(--sub);font-size:13px}
+.end button{margin-left:14px;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+dialog{border:0;color:var(--ink);padding:0;width:min(490px,calc(100% - 28px));max-height:92dvh;border-radius:18px;box-shadow:0 20px 70px #14282333}
+dialog::backdrop{background:#0b282375}
+.dialog-head{justify-content:space-between;padding:21px 24px 0}
+.close{border-radius:50%;background:var(--soft);width:32px;height:32px;justify-content:center}
+.close:hover{background:#dfeee8}
+.dialog-body{padding:8px 24px 24px;font-size:14px;line-height:1.75;color:var(--sub)}
+.dialog-body p+p{margin-top:12px}
+.dialog-body a{color:var(--teal);text-underline-offset:3px}
+.dialog-body b{color:var(--ink)}
+.map{position:relative;margin:13px 0 10px;padding:28px 24px;border-radius:12px;background:#eef4f1}
+.site{display:grid;grid-template-columns:1fr 1fr;gap:17px 24px;background:#deebe2;padding:15px 8px;border-radius:9px;border:1px solid #cfdfd5}
+.plot{text-align:center;color:#5c746d;font-size:12px}
+.doors{display:flex;gap:3px;justify-content:center;margin-bottom:2px}
+.door{border-radius:6px;background:#f5f8f6;color:#677d75;padding:6px 2px;width:48%;max-width:86px;line-height:1.6}
+.door:only-child{width:68%}
+.door b{display:block;font-size:14px;color:inherit}
+.door.active{background:var(--teal);color:#fff}
+.road{position:absolute;font-size:12px;letter-spacing:.35em}
+.north,.south{left:50%;transform:translateX(-50%)}
+.north{top:4px}.south{bottom:4px}
+.east,.west{top:50%;transform:translateY(-50%);writing-mode:vertical-rl}
+.east{right:2px}.west{left:2px}
+.small{font-size:12px}
+.filter-head,.sort{display:inline-flex;align-items:center;justify-content:center;min-height:38px;border-radius:5px;gap:4px;white-space:nowrap;font-weight:600}
+.filter-head{padding:0 3px;margin:0 -3px}
+.filter-head .icon{margin:0;width:17px;height:17px;background:#fff;border:1px solid #c2d6ce;border-radius:4px;stroke-width:2;color:#357062}
+.filter-head.active{color:var(--teal)}
+.filter-head.active .icon,.filter-head:hover .icon,.filter-head[aria-expanded=true] .icon{color:white;background:var(--teal);border-color:var(--teal)}
+.sort:hover,.filter-head:hover{color:#003c34}
+[aria-sort=descending] .icon{transform:rotate(180deg)}
+.filters{display:flex;gap:6px;align-items:center;padding:0 var(--pad) 12px}
+.chip{display:flex;align-items:center;gap:4px;min-width:0;max-width:40%;padding:5px 8px;border-radius:6px;background:#e8f5ef;font-size:13px;color:var(--dark)}
+.chip span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.chip .icon{width:14px;height:14px}
+.chip:hover{background:#cce9dc}
+.reset,.text-btn{font-size:13px;color:var(--teal);font-weight:500;white-space:nowrap}
+.reset{margin-left:auto;padding:5px 0 5px 6px}
+.reset:hover,.text-btn:hover{text-decoration:underline;text-underline-offset:3px}
+.empty{text-align:center;color:var(--sub);padding:48px 12px}
+.empty .btn{margin:14px auto 0}
+button:disabled,button:disabled:hover{opacity:.48;cursor:not-allowed}
+#picker{position:fixed;inset:auto;margin:0;width:min(302px,calc(100vw - 24px));border:1px solid #d4e3dd;border-radius:14px;box-shadow:0 12px 38px #072e2430;overflow:hidden}
+#picker[open]{display:flex;flex-direction:column;height:min(560px,calc(100dvh - 24px))}
+#picker::backdrop{background:rgba(14,44,37,.08)}
+body:has(dialog[open]){overflow:hidden}
+#picker .dialog-head{padding:14px 16px 9px;gap:8px}
+#picker .dialog-head h2{font-size:16px}
+#picker .close{height:27px;width:27px}
+#search{border:1px solid #cdded7;border-radius:7px;font-size:14px;height:35px;min-height:32px;padding:0 10px;margin:2px 16px 6px;cursor:text}
+#search:focus-visible{outline:2px solid #49a58e;outline-offset:-1px}
+.check-row,.bulk,.check-row label,.bulk label,.picker-actions{display:flex;align-items:center}
+.bulk,.picker-actions{flex:none;padding:0 16px;justify-content:space-between}
+.bulk{height:39px;border-bottom:1px solid var(--line);font-size:14px}
+.bulk label,.check-row label{cursor:pointer;gap:9px;height:100%;flex:1}
+#draft-count{font-size:12px;color:var(--sub)}
+#values{overflow-y:auto;overscroll-behavior:contain;min-height:50px;flex:1;padding:4px 6px;scrollbar-width:thin;scrollbar-color:#bed2c9 transparent}
+.check-row{height:32px;padding:0 10px;border-radius:6px;gap:9px;font-size:14px}
+.check-row.zero label,.choice.zero:not(:has(:checked)){color:#70837e}
+.check-row:hover{background:#f0f7f4}
+.check-row small{margin-left:auto;color:var(--sub);font-size:12px}
+.only{height:100%;padding:0 3px;font-size:12px;color:var(--teal)}
+.only:hover{font-weight:600;text-decoration:underline}
+.picker-actions{padding-block:12px;border-top:1px solid var(--line);gap:7px}
+.picker-actions .btn{height:34px;font-size:13px;padding:0 13px}
+.picker-actions .text-btn{margin-right:auto}
+.no-values{color:var(--sub);text-align:center;padding:12px 0;font-size:14px}
+@media(max-width:1020px){
+  :root{--pad:18px}
+  .wrap{padding:18px 16px 24px}
+  main{grid-template-columns:226px minmax(0,1fr);gap:14px;margin-top:15px}
+  .hero{padding:21px 23px}
+  .hero-art{right:-50px}
+  th,td{padding:0 6px}
+  tr>*:nth-child(2){width:16%}
+  tr>*:nth-child(3),tr>*:nth-child(4){width:13%}
+  tr>*:nth-child(5){width:21%}
+  tr>*:last-child{width:27%}
+  .actions{gap:6px}
+  .btn{font-size:13px;gap:5px;padding:0 9px}
+  .choice{padding:0 9px;gap:6px;grid-template-columns:16px 49px 1fr 32px}
+}
+@media(max-width:810px){
+  :root{--bar:126px}
+  .wrap{max-width:700px;padding:13px 12px 24px}
+  main{display:block;margin-top:12px}
+  .hero{padding:18px 20px}
+  .hero-art{right:-25px;height:84%}
+  h1{font-size:29px}
+  .profile{gap:10px;font-size:13px;margin-top:6px}
+  .profile b{font-size:14px}
+  aside{display:none}
+  .toolbar{display:grid;grid-template-columns:1fr auto;grid-template-rows:46px auto;padding:12px var(--pad) 8px;gap:4px 10px}
+  .mobile-filter{display:flex;grid-column:1 / -1;align-items:center;gap:12px;font-weight:600;font-size:15px}
+  .select-box{position:relative;flex:1;min-width:0;text-align:left}
+  .select-box svg{position:absolute;right:13px;top:12px;color:var(--teal);pointer-events:none}
+  #area-selected{display:flex;align-items:center;height:42px;width:100%;border:1px solid #a9cfc3;border-radius:9px;color:var(--teal);padding:0 32px 0 14px;background:#f2f9f5;font-size:16px}
+  #area-selected{display:block;line-height:40px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+  .select-box:focus-visible{border-radius:9px}
+  .title-row h2{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+  #mobile-count{display:inline-flex;align-items:center;color:var(--sub);font-size:13px;gap:10px}
+  #mobile-count::before{content:"";width:1px;height:13px;background:#c9d7d3}
+  .count b{font-size:21px}
+  .stats{margin-top:2px}
+  .mobile-tools{display:block;margin-top:14px}
+  .source{font-size:13px}
+}
+@media(max-width:560px){
+  :root{--pad:13px;--bar:123px;--radius:13px}
+  .wrap{padding:10px 8px 24px}
+  .hero{padding:17px 15px 16px;border-radius:14px}
+  .hero-art{height:80%;right:-74px;opacity:.74;mask-image:linear-gradient(to right,transparent 20%,#000 80%)}
+  h1{font-size:27px;gap:10px}
+  .tag{font-size:12px;padding:3px 7px}
+  .profile{font-size:12px;gap:9px}
+  .profile b{font-size:13px}
+  .mobile-filter{font-size:14px}
+  .chip{padding:5px 6px;font-size:12px}
+  .reset{font-size:12px;padding-left:2px}
+  .filter-head{gap:2px;margin:0;padding:0}
+  .filter-head .icon{width:15px;height:16px}
+  #picker{width:min(380px,calc(100vw - 24px))}
+  #picker::backdrop{background:#0b28235e}
+  #picker[open]{height:min(676px,calc(100dvh - 32px))}
+  .check-row{height:42px;font-size:15px}
+  #search{font-size:16px}
+  .only{font-size:13px}
+  .picker-actions .btn{height:38px}
+  .filters{padding-bottom:9px}
+  .stats{font-size:12px;gap:4px}
+  #range{font-size:12px}
+  .actions .btn{width:36px;height:36px;padding:0}
+  .actions span,.stats .range-label{display:none}
+  th,td{padding:0 3px;text-align:center}
+  tr>*:first-child{display:none}
+  tr>*:nth-child(2){width:19%}
+  tr>*:nth-child(3){width:16%}
+  tr>*:nth-child(4){width:14%}
+  tr>*:nth-child(5){width:20%;text-align:center}
+  tr>*:last-child{width:31%;padding-right:var(--pad)}
+  th{font-size:12px}
+  th .icon{width:13px;margin-left:2px;vertical-align:-4px}
+  th:last-child .sort-label{display:inline-grid;grid-template-columns:auto auto;justify-items:center;justify-content:center;column-gap:0}
+  th:last-child .unit{grid-column:1/-1;grid-row:2}
+  th:last-child .icon{grid-column:2;grid-row:1;align-self:center;justify-self:start}
+  th .unit{display:block;font-size:11px;line-height:1.35}
+  th .long{display:none}
+  td{height:47px;font-size:14px}
+  td:last-child{font-size:15px;letter-spacing:0}
+  .dialog-body{padding:9px 16px 20px}
+  .dialog-head{padding:17px 16px 0}
+  .site{gap:9px 8px}
+}
+@media(max-width:365px){
+  :root{--pad:9px}
+  .stats{gap:3px;font-size:11px}
+  .wrap{padding-inline:5px}
+  .mobile-filter{gap:8px}
+  #area-selected{font-size:14px}
+  td,td:last-child{font-size:13px}
+  .door b{font-size:12px}
+  .profile{gap:7px}
+  .actions{gap:4px}
+  .toolbar{column-gap:4px}
+  .title-row{gap:6px}
+}
+@media(max-height:650px){
+  .site{gap:4px 8px;padding-block:6px}
+  .door{padding:3px 2px}
+}
+@page{margin:14mm 12mm}
+@media print{
+  body{background:white;color:black}
+  .wrap{padding:0;max-width:none}
+  main{display:block;margin:0}
+  .hero,aside,.sticky,.end,.mobile-tools,dialog,.sr,.empty,.filter-icon{display:none!important}
+  .print-title{display:block;margin:0 0 12pt}
+  .print-title h2{font-size:15pt}
+  .panel{border:0;box-shadow:none}
+  th,td{position:static;font-size:10pt!important;height:23pt;color:black!important;border-bottom:1px solid #bbb}
+  tr{break-inside:avoid}
+  th .unit,th .long{display:inline}
+  tr>*:first-child{display:table-cell}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="chev" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></symbol>
+  <symbol id="funnel" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v5l-4 2v-7z" stroke-width="1.6"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.7h.02" stroke-width="2.2"/></symbol>
+</svg>
+<div class="wrap">
+<header class="hero">
+  <h1>瑞秀雅苑<span class="tag">场南村现房查询</span></h1>
+  <p class="profile"><span>手册收录 <b id="total"></b>套</span><i></i><span><b id="doorCount"></b>个楼号</span><i></i><span><b id="areaCount"></b>种建筑面积</span></p>
+  <svg class="hero-art" aria-hidden="true" viewBox="0 0 600 140" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="fade"><stop stop-color="#abd7ba" stop-opacity="0"/><stop offset="1" stop-color="#badfc3" stop-opacity=".26"/></linearGradient>
+      <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffedb1"/><stop offset="1" stop-color="#efe6a5" stop-opacity=".35"/></linearGradient>
+      <pattern id="glass" width="19" height="10" patternUnits="userSpaceOnUse">
+        <path d="M0 9h19M2 7V2h6v5m-3-5v5m6 0V2h6v5m-3-5v5" fill="none" stroke="#c9e4c7" stroke-width=".75"/>
+      </pattern>
+      <pattern id="side" width="14" height="10" patternUnits="userSpaceOnUse">
+        <path d="M1 2h9v5H1zM4 2v5" fill="none" stroke="#99cdb4" stroke-width=".65"/>
+      </pattern>
+      <g id="tower-art" stroke="#c3e1c7" stroke-width="1" stroke-linejoin="round">
+        <g transform="skewY(-8)">
+          <path fill="#337b69" d="M0 0h76v150H0z"/>
+          <path fill="url(#glass)" d="M0 1h76v149H0z"/>
+          <path fill="#458870" d="M-2 0v-4h19v-6h35v6h26v4z"/>
+          <path d="M19 0v150M57 0v150M0 25h76M0 75h76" fill="none" stroke-width="1.6"/>
+          <path d="M35 0v150h6V0" fill="#28715f"/>
+        </g>
+        <g transform="translate(76 -10.68) skewY(19)">
+          <path fill="#165849" d="M0 0h22v150H0z"/><path fill="url(#side)" d="M4 0h14v150H4z"/>
+          <path fill="#2d705f" d="M0 0v-4h23v4z"/>
+        </g>
+      </g>
+      <g id="plant" stroke="#92bfa2" stroke-width=".9">
+        <path d="M0 0v-15c-14 0-16-14-8-18 0-15 17-17 17 1 9 5 5 18-9 17" fill="#216352"/>
+        <path d="M0 0v-32m0 14 7-8m-7 3-5-5" fill="none"/>
+      </g>
+    </defs>
+    <path d="M0 119q76-22 132-19t96-20q46-17 87 5t93-16q98-57 192-12v86H0z" fill="url(#fade)"/>
+    <circle cx="405" cy="63" r="39" fill="url(#glow)" opacity=".92"/>
+    <g fill="none" stroke="#d5e9cb" stroke-linecap="round">
+      <path d="M285 36h66m-52-5h32m120 12h82m-44-5h27M128 74h72m-21-5h53m-5-20h23" opacity=".39"/>
+      <path d="M348 55q7-2 10 4 1-7 8-9m-34 12q4-1 7 3 1-5 6-6m132-39q5-1 8 3 2-6 7-7" opacity=".76"/>
+    </g>
+    <g opacity=".4" fill="#76aa8a"><path d="M131 140v-28h15V94h30v-7h11v20h36V90h18v5h28V60h12V50h19v46h40v-9h32V71h27v27h53V75h55V55h32v36h41V71h20v69z"/></g>
+    <g opacity=".7">
+      <use href="#tower-art" transform="translate(190 91) scale(.59)"/>
+      <use href="#tower-art" transform="translate(248 69) scale(.76)"/>
+      <use href="#tower-art" transform="translate(348 98) scale(.58)"/>
+      <use href="#tower-art" transform="translate(534 66) scale(.87)"/>
+    </g>
+    <g opacity=".92"><use href="#tower-art" transform="translate(406 36) scale(1.04)"/><use href="#tower-art" transform="translate(489 82) scale(.72)"/><use href="#tower-art" transform="translate(296 82) scale(.88)"/></g>
+    <path d="M36 140Q84 119 157 126T293 115Q340 105 395 119T480 112Q537 90 600 114v26" fill="#115747" opacity=".78"/>
+    <g opacity=".82">
+      <use href="#plant" transform="translate(125 148) scale(.66)"/><use href="#plant" transform="translate(153 144) scale(.84)"/>
+      <use href="#plant" transform="translate(175 144) scale(1.14)"/><use href="#plant" transform="translate(196 148) scale(.8)"/>
+      <use href="#plant" transform="translate(222 143) scale(.91)"/><use href="#plant" transform="translate(260 151) scale(.88)"/>
+      <use href="#plant" transform="translate(278 144) scale(.97)"/><use href="#plant" transform="translate(378 151)"/>
+      <use href="#plant" transform="translate(395 146) scale(1.32)"/><use href="#plant" transform="translate(417 148) scale(.9)"/>
+      <use href="#plant" transform="translate(458 149) scale(.76)"/><use href="#plant" transform="translate(483 145) scale(1.22)"/>
+      <use href="#plant" transform="translate(503 147) scale(.89)"/><use href="#plant" transform="translate(546 152) scale(1.23)"/>
+      <use href="#plant" transform="translate(567 147) scale(1.64)"/><use href="#plant" transform="translate(591 145) scale(1.2)"/>
+    </g>
+  </svg>
+</header>
+<main>
+  <aside>
+    <section class="panel area-panel" aria-labelledby="area-title">
+      <div class="side-title"><h2 id="area-title">建筑面积 <span>㎡ · 可多选</span></h2><span>套数</span></div>
+      <fieldset id="options"><legend class="sr">按建筑面积筛选房源</legend></fieldset>
+    </section>
+    <button class="source" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#info"/></svg>数据来源与统计说明</button>
+  </aside>
+  <div class="results">
+    <section class="panel" aria-labelledby="heading">
+      <div class="print-title"><h2 id="print-heading"></h2><p>房源取自《现房房源手册》，单价取自《场南村一房一价表（现房）》。</p></div>
+      <div class="sticky">
+      <div class="toolbar">
+        <div class="mobile-filter">建筑面积
+          <button class="select-box" id="area" data-key="area" aria-haspopup="dialog" aria-controls="picker" aria-expanded="false"><span id="area-selected"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        </div>
+        <div role="status" aria-live="polite" aria-atomic="true">
+          <div class="title-row"><h2 id="heading">房源明细</h2><span class="count">共 <b id="count"></b> 套</span><span id="mobile-count"></span></div>
+          <p class="stats"><span class="range-label">单价范围</span><span id="range"></span>元/㎡</p>
+        </div>
+        <div class="actions">
+          <button class="btn" id="map-btn" title="楼栋分布" aria-label="楼栋分布" aria-haspopup="dialog">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg><span>楼栋分布</span>
+          </button>
+          <button class="btn strong" id="save" title="导出当前房源为 CSV 表格" aria-label="导出当前房源为 CSV 表格">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg><span>导出表格</span>
+          </button>
+        </div>
+      </div>
+      <div id="filters" class="filters" hidden>
+        <button id="building-chip" class="chip" hidden><span></span><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+        <button id="floor-chip" class="chip" hidden><span></span><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+        <button id="reset" class="reset">清空筛选</button>
+      </div>
+      </div>
+      <table>
+        <caption class="sr" id="caption">瑞秀雅苑房源</caption>
+        <thead><tr>
+          <th scope="col">序号</th>
+          <th scope="col"><button id="building" class="filter-head" data-key="building" aria-haspopup="dialog" aria-controls="picker" aria-expanded="false">楼号<svg class="icon filter-icon" aria-hidden="true"><use href="#chev"/></svg></button></th>
+          <th scope="col"><button id="floor" class="filter-head" data-key="floor" aria-haspopup="dialog" aria-controls="picker" aria-expanded="false">楼层<svg class="icon filter-icon" aria-hidden="true"><use href="#chev"/></svg></button></th>
+          <th scope="col">室号</th>
+          <th scope="col"><span class="long">建筑</span>面积<span class="unit">（㎡）</span></th>
+          <th scope="col" aria-sort="ascending"><button class="sort" id="sort"><span class="sort-label">单价<span class="unit">（元/㎡）</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></span></button></th>
+        </tr></thead>
+        <tbody id="homes"></tbody>
+      </table>
+      <div id="empty" class="empty" hidden>
+        <p>没有符合当前条件的房源</p>
+        <button class="btn" id="clear-empty">清空筛选，查看全部房源</button>
+      </div>
+    </section>
+    <p class="end"><span id="end-text"></span><button id="top">返回顶部</button></p>
+    <div class="mobile-tools"><button class="source" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#info"/></svg>数据来源与统计说明</button></div>
+  </div>
+</main>
+</div>
+<dialog id="picker" aria-labelledby="picker-title">
+  <div class="dialog-head"><h2 id="picker-title">筛选</h2><button class="close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <input id="search" type="search" autocomplete="off" placeholder="搜索">
+  <div class="bulk">
+    <label><input id="all-values" type="checkbox"><span id="all-text">全选</span></label>
+    <span id="draft-count" aria-live="polite"></span>
+  </div>
+  <div id="values"></div>
+  <div class="picker-actions">
+    <button class="text-btn" id="clear-one">清除本列筛选</button>
+    <button class="btn" id="cancel">取消</button>
+    <button class="btn strong" id="apply">确定</button>
+  </div>
+</dialog>
+<dialog id="locations" aria-labelledby="map-title">
+  <div class="dialog-head"><h2 id="map-title">楼栋分布</h2><button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" class="icon"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dialog-body">
+    <p id="map-summary"></p>
+    <div class="map">
+      <span class="road north">丰翔路</span><span class="road west">鹅蛋浦</span><span class="road east">祁健路</span><span class="road south">大祁路</span>
+      <div class="site" id="site"></div>
+    </div>
+    <p class="small">绿色标出符合当前筛选条件的楼号。图中位置参照手册总平面图，未按比例绘制。</p>
+  </div>
+</dialog>
+<dialog id="about" aria-labelledby="about-title">
+  <div class="dialog-head"><h2 id="about-title">数据来源与统计说明</h2><button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" class="icon"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dialog-body">
+    <p><b>如何筛选</b><br>同一项可多选，面积、楼号和楼层需同时满足。点击楼号或楼层可勾选、搜索或仅选某项。选项旁的套数已考虑其他筛选条件。点击单价表头切换升序和降序。</p>
+    <p><b>房源与面积</b><br>《现房房源手册》瑞秀雅苑部分（PDF 第 42–53 页）。按楼号和室号逐套统计，面积保留两位小数，手册中的 85.8 ㎡ 显示为 85.80 ㎡。</p>
+    <p><b>单价</b><br>《场南村一房一价表（现房）》20261210（PDF 第 22–36 页）。按楼号、室号和建筑面积核对，单位为元/㎡。同价房源按楼号、室号从小到大排列。</p>
+    <p><b>楼号与栋号</b><br>表中楼号对应手册标注的“号楼”。同一栋可能有多个楼号，例如 8 栋包括 1 号楼和 2 号楼。</p>
+    <p>套数按手册收录房源统计，实际可选房源以现场公示为准。</p>
+    <p class="small">本页展示手册中的房源数据，不会实时更新。筛选和导出均在浏览器内完成。</p>
+  </div>
+</dialog>
+<script>
+'use strict';
+// 依一房一价表中的序号存放，每行依次为楼号、室号、建筑面积（0.01㎡）、单价（分/㎡）。
+const records = [[14,101,9273,364013],
+[14,102,7553,365299],
+[14,103,7553,365299],
+[14,104,9273,364013],
+[14,201,9273,370440],
+[14,202,7553,371725],
+[14,203,7553,371725],
+[14,204,9273,370440],
+[14,301,9273,375581],
+[14,302,7553,376867],
+[14,303,7553,376867],
+[14,304,9273,375581],
+[14,401,9273,380723],
+[14,403,7553,382008],
+[14,404,9273,380723],
+[14,501,9273,385864],
+[14,503,7553,387150],
+[14,504,9273,385864],
+[14,601,9273,389720],
+[14,603,7553,391006],
+[14,703,7553,394862],
+[14,803,7553,398718],
+[14,903,7553,402574],
+[14,1002,7553,406430],
+[14,1103,7553,410286],
+[14,1202,7553,414142],
+[14,1303,7553,417998],
+[14,1402,7553,421854],
+[14,1403,7553,421854],
+[14,1502,7553,425710],
+[14,1503,7553,425710],
+[14,1602,7553,429566],
+[14,1702,7553,433423],
+[14,1703,7553,433423],
+[14,1902,7553,441135],
+[14,1903,7553,441135],
+[14,2002,7553,444991],
+[14,2003,7553,444991],
+[14,2102,7553,448847],
+[14,2103,7553,448847],
+[14,2104,9273,447561],
+[14,2201,9273,435993],
+[14,2202,7553,437279],
+[14,2203,7553,437279],
+[14,2204,9273,435993],
+[12,101,8481,365556],
+[12,102,7639,366198],
+[12,104,8481,365556],
+[12,201,8481,371982],
+[12,202,7639,372625],
+[12,204,8481,371982],
+[12,301,8481,377124],
+[12,302,7639,377767],
+[12,304,8481,377124],
+[12,401,8481,382265],
+[12,402,7639,382908],
+[12,404,8481,382265],
+[12,501,8481,387407],
+[12,502,7639,388049],
+[12,503,7639,388049],
+[12,504,8481,387407],
+[12,601,8481,391263],
+[12,602,7639,391905],
+[12,604,8481,391263],
+[12,701,8481,395119],
+[12,702,7639,395762],
+[12,704,8481,395119],
+[12,802,7639,399618],
+[12,804,8481,398975],
+[12,902,7639,403474],
+[12,904,8481,402831],
+[12,1002,7639,407330],
+[12,1004,8481,406687],
+[12,1102,7639,411186],
+[12,1104,8481,410543],
+[12,1202,7639,415042],
+[12,1204,8481,414399],
+[12,1301,8481,418255],
+[12,1302,7639,418898],
+[12,1304,8481,418255],
+[12,1401,8481,422111],
+[12,1402,7639,422754],
+[12,1404,8481,422111],
+[12,1502,7639,426610],
+[12,1504,8481,425967],
+[12,1602,7639,430466],
+[12,1604,8481,429824],
+[12,1702,7639,434322],
+[12,1704,8481,433680],
+[12,1801,8481,437536],
+[12,1802,7639,438178],
+[12,1804,8481,437536],
+[12,1901,8481,441392],
+[12,1902,7639,442034],
+[12,1904,8481,441392],
+[12,2001,8481,445248],
+[12,2004,8481,445248],
+[12,2101,8481,449104],
+[12,2102,7639,449747],
+[12,2104,8481,449104],
+[12,2201,8481,437536],
+[12,2202,7639,438178],
+[12,2203,7639,438178],
+[12,2204,8481,437536],
+[13,101,8579,365299],
+[13,104,8579,365299],
+[13,201,8579,371725],
+[13,204,8579,371725],
+[13,301,8579,376867],
+[13,304,8579,376867],
+[13,401,8579,382008],
+[13,404,8579,382008],
+[13,501,8579,387150],
+[13,504,8579,387150],
+[13,601,8579,391006],
+[13,604,8579,391006],
+[13,701,8579,394862],
+[13,704,8579,394862],
+[13,801,8579,398718],
+[13,1103,6093,411571],
+[13,1402,6093,423140],
+[13,1403,6093,423140],
+[13,1502,6093,426996],
+[13,1802,6093,438564],
+[13,1803,6093,438564],
+[13,1804,8579,437279],
+[13,1901,8579,441135],
+[13,1902,6093,442420],
+[13,1903,6093,442420],
+[13,1904,8579,441135],
+[13,2001,8579,444991],
+[13,2002,6093,446276],
+[13,2003,6093,446276],
+[13,2004,8579,444991],
+[13,2101,8579,448847],
+[13,2103,6093,450132],
+[13,2104,8579,448847],
+[13,2201,8579,437279],
+[13,2202,6093,438564],
+[13,2203,6093,438564],
+[13,2204,8579,437279],
+[9,102,7638,368126],
+[9,103,7638,368126],
+[9,104,8481,367484],
+[9,201,8481,373910],
+[9,204,8481,373910],
+[9,303,7638,379695],
+[9,304,8481,379052],
+[9,402,7638,384836],
+[9,403,7638,384836],
+[9,404,8481,384193],
+[9,602,7638,393834],
+[9,603,7638,393834],
+[9,604,8481,393191],
+[9,703,7638,397690],
+[9,704,8481,397047],
+[9,804,8481,400903],
+[9,1403,7638,424682],
+[9,1404,8481,424039],
+[9,1704,8481,435608],
+[9,1804,8481,439464],
+[9,1903,7638,443962],
+[9,2003,7638,447819],
+[9,2004,8481,447176],
+[9,2102,7638,451675],
+[9,2103,7638,451675],
+[9,2104,8481,451032],
+[9,2202,7638,440106],
+[9,2203,7638,440106],
+[9,2204,8481,439464],
+[10,101,8578,367227],
+[10,102,6092,368512],
+[10,103,6092,368512],
+[10,104,8578,367227],
+[10,201,8578,373653],
+[10,202,6092,374939],
+[10,203,6092,374939],
+[10,204,8578,373653],
+[10,301,8578,378795],
+[10,302,6092,380080],
+[10,303,6092,380080],
+[10,304,8578,378795],
+[10,401,8578,383936],
+[10,402,6092,385222],
+[10,403,6092,385222],
+[10,404,8578,383936],
+[10,503,6092,390363],
+[10,504,8578,389078],
+[10,601,8578,392934],
+[10,604,8578,392934],
+[10,701,8578,396790],
+[10,802,6092,401931],
+[10,902,6092,405787],
+[10,1003,6092,409643],
+[10,1102,6092,413500],
+[10,1203,6092,417356],
+[10,1302,6092,421212],
+[10,1303,6092,421212],
+[10,1402,6092,425068],
+[10,1403,6092,425068],
+[10,1502,6092,428924],
+[10,1503,6092,428924],
+[10,1702,6092,436636],
+[10,1703,6092,436636],
+[10,1802,6092,440492],
+[10,1803,6092,440492],
+[10,1902,6092,444348],
+[10,1903,6092,444348],
+[10,2002,6092,448204],
+[10,2003,6092,448204],
+[10,2101,8578,450775],
+[10,2102,6092,452060],
+[10,2103,6092,452060],
+[10,2201,8578,439207],
+[10,2203,6092,440492],
+[8,101,9273,365299],
+[8,102,7553,367227],
+[8,103,7553,367227],
+[8,104,9273,365299],
+[8,201,9273,371725],
+[8,202,7553,373653],
+[8,203,7553,373653],
+[8,204,9273,371725],
+[8,301,9273,376867],
+[8,302,7553,378795],
+[8,303,7553,378795],
+[8,304,9273,376867],
+[8,402,7553,383936],
+[8,403,7553,383936],
+[8,404,9273,382008],
+[8,501,9273,387150],
+[8,502,7553,389078],
+[8,503,7553,389078],
+[8,504,9273,387150],
+[8,602,7553,392934],
+[8,603,7553,392934],
+[8,604,9273,391006],
+[8,702,7553,396790],
+[8,703,7553,396790],
+[8,1002,7553,408358],
+[8,1003,7553,408358],
+[8,1203,7553,416070],
+[8,1303,7553,419926],
+[8,1402,7553,423782],
+[8,1403,7553,423782],
+[8,1503,7553,427638],
+[8,1602,7553,431495],
+[8,1703,7553,435351],
+[8,1803,7553,439207],
+[8,1902,7553,443063],
+[8,1903,7553,443063],
+[8,2002,7553,446919],
+[8,2003,7553,446919],
+[8,2102,7553,450775],
+[8,2103,7553,450775],
+[8,2201,9273,437279],
+[8,2202,7553,439207],
+[8,2203,7553,439207],
+[8,2204,9273,437279],
+[7,102,7553,368898],
+[7,103,7553,368898],
+[7,201,9273,373396],
+[7,202,7553,375324],
+[7,203,7553,375324],
+[7,204,9273,373396],
+[7,301,9273,378538],
+[7,302,7553,380466],
+[7,304,9273,378538],
+[7,401,9273,383679],
+[7,402,7553,385607],
+[7,403,7553,385607],
+[7,404,9273,383679],
+[7,501,9273,388821],
+[7,503,7553,390749],
+[7,504,9273,388821],
+[7,602,7553,394605],
+[7,603,7553,394605],
+[7,604,9273,392677],
+[7,802,7553,402317],
+[7,804,9273,400389],
+[7,1803,7553,440878],
+[7,2102,7553,452446],
+[7,2201,9273,438950],
+[7,2202,7553,440878],
+[7,2203,7553,440878],
+[7,2204,9273,438950],
+[6,101,9273,365299],
+[6,102,7553,367227],
+[6,103,7553,367227],
+[6,104,9273,365299],
+[6,201,9273,371725],
+[6,202,7553,373653],
+[6,203,7553,373653],
+[6,204,9273,371725],
+[6,301,9273,376867],
+[6,302,7553,378795],
+[6,303,7553,378795],
+[6,304,9273,376867],
+[6,401,9273,382008],
+[6,403,7553,383936],
+[6,404,9273,382008],
+[6,501,9273,387150],
+[6,502,7553,389078],
+[6,503,7553,389078],
+[6,504,9273,387150],
+[6,601,9273,391006],
+[6,602,7553,392934],
+[6,603,7553,392934],
+[6,604,9273,391006],
+[6,702,7553,396790],
+[6,703,7553,396790],
+[6,704,9273,394862],
+[6,802,7553,400646],
+[6,803,7553,400646],
+[6,903,7553,404502],
+[6,1003,7553,408358],
+[6,1103,7553,412214],
+[6,1203,7553,416070],
+[6,1302,7553,419926],
+[6,1403,7553,423782],
+[6,1502,7553,427638],
+[6,1503,7553,427638],
+[6,1603,7553,431495],
+[6,1702,7553,435351],
+[6,1703,7553,435351],
+[6,1802,7553,439207],
+[6,1803,7553,439207],
+[6,1903,7553,443063],
+[6,2002,7553,446919],
+[6,2003,7553,446919],
+[6,2102,7553,450775],
+[6,2202,7553,439207],
+[6,2203,7553,439207],
+[6,2204,9273,437279],
+[3,101,8580,365299],
+[3,104,8580,365299],
+[3,203,6094,373011],
+[3,204,8580,371725],
+[3,303,6094,378152],
+[3,304,8580,376867],
+[3,401,8580,382008],
+[3,402,6094,383294],
+[3,403,6094,383294],
+[3,404,8580,382008],
+[3,502,6094,388435],
+[3,503,6094,388435],
+[3,504,8580,387150],
+[3,603,6094,392291],
+[3,703,6094,396147],
+[3,802,6094,400003],
+[3,803,6094,400003],
+[3,902,6094,403859],
+[3,903,6094,403859],
+[3,1002,6094,407715],
+[3,1003,6094,407715],
+[3,1302,6094,419284],
+[3,1303,6094,419284],
+[3,1402,6094,423140],
+[3,1403,6094,423140],
+[3,1502,6094,426996],
+[3,1503,6094,426996],
+[3,1602,6094,430852],
+[3,1702,6094,434708],
+[3,1703,6094,434708],
+[3,1802,6094,438564],
+[3,1902,6094,442420],
+[3,1903,6094,442420],
+[3,2001,8580,444991],
+[3,2002,6094,446276],
+[3,2101,8580,448847],
+[3,2102,6094,450132],
+[3,2103,6094,450132],
+[3,2104,8580,448847],
+[3,2201,8580,437279],
+[3,2202,6094,438564],
+[3,2203,6094,438564],
+[3,2204,8580,437279],
+[1,101,8563,364013],
+[1,102,6082,365299],
+[1,103,6082,365299],
+[1,104,8563,364013],
+[1,201,8563,370440],
+[1,202,6082,371725],
+[1,203,6082,371725],
+[1,204,8563,370440],
+[1,301,8563,375581],
+[1,302,6082,376867],
+[1,303,6082,376867],
+[1,304,8563,375581],
+[1,402,6082,382008],
+[1,403,6082,382008],
+[1,501,8563,385864],
+[1,502,6082,387150],
+[1,503,6082,387150],
+[1,504,8563,385864],
+[1,602,6082,391006],
+[1,603,6082,391006],
+[1,604,8563,389720],
+[1,702,6082,394862],
+[1,703,6082,394862],
+[1,704,8563,393576],
+[1,803,6082,398718],
+[1,903,6082,402574],
+[1,1003,6082,406430],
+[1,1302,6082,417998],
+[1,1303,6082,417998],
+[1,1304,8563,416713],
+[1,1402,6082,421854],
+[1,1404,8563,420569],
+[1,1502,6082,425710],
+[1,1703,6082,433423],
+[1,1803,6082,437279],
+[1,1902,6082,441135],
+[1,1903,6082,441135],
+[1,1904,8563,439849],
+[1,2002,6082,444991],
+[1,2003,6082,444991],
+[1,2004,8563,443705],
+[1,2102,6082,448847],
+[1,2103,6082,448847],
+[1,2104,8563,447561],
+[1,2202,6082,437279],
+[1,2203,6082,437279],
+[1,2204,8563,435993],
+[2,101,8563,364013],
+[2,102,6082,365299],
+[2,103,6082,365299],
+[2,201,8563,370440],
+[2,202,6082,371725],
+[2,203,6082,371725],
+[2,204,8563,370440],
+[2,301,8563,375581],
+[2,303,6082,376867],
+[2,304,8563,375581],
+[2,402,6082,382008],
+[2,403,6082,382008],
+[2,404,8563,380723],
+[2,501,8563,385864],
+[2,502,6082,387150],
+[2,503,6082,387150],
+[2,504,8563,385864],
+[2,602,6082,391006],
+[2,603,6082,391006],
+[2,604,8563,389720],
+[2,703,6082,394862],
+[2,803,6082,398718],
+[2,902,6082,402574],
+[2,903,6082,402574],
+[2,1002,6082,406430],
+[2,1003,6082,406430],
+[2,1102,6082,410286],
+[2,1103,6082,410286],
+[2,1302,6082,417998],
+[2,1303,6082,417998],
+[2,1402,6082,421854],
+[2,1403,6082,421854],
+[2,1503,6082,425710],
+[2,1602,6082,429566],
+[2,1603,6082,429566],
+[2,1702,6082,433423],
+[2,1703,6082,433423],
+[2,1802,6082,437279],
+[2,1803,6082,437279],
+[2,1902,6082,441135],
+[2,1903,6082,441135],
+[2,2002,6082,444991],
+[2,2003,6082,444991],
+[2,2004,8563,443705],
+[2,2101,8563,447561],
+[2,2102,6082,448847],
+[2,2103,6082,448847],
+[2,2104,8563,447561],
+[2,2201,8563,435993],
+[2,2202,6082,437279],
+[2,2203,6082,437279],
+[2,2204,8563,435993]];
+const layout = [[14],[13,12],[10,9],[8],[7],[6],[3],[2,1]];
+const homes = records.map(([building, room, area, price], index) => ({
+  building, room, area, price, floor:Math.floor(room / 100), source:index+1
+}));
+const lookup = id => document.getElementById(id);
+const formatArea = value => (value/100).toFixed(2);
+const money = new Intl.NumberFormat('zh-CN',{minimumFractionDigits:2, maximumFractionDigits:2});
+const formatPrice = value => money.format(value/100);
+const numberOfBuildings = list => new Set(list.map(item=>item.building)).size;
+const names = {area:'建筑面积', building:'楼号', floor:'楼层'};
+const keys = Object.keys(names);
+const values = {};
+const filters = {area:null, building:null, floor:null};
+for(const key of keys){
+  values[key]=[...new Set(homes.map(h=>h[key]))].sort((a,b)=>a-b);
+}
+const options = lookup('options');
+const results = document.querySelector('.results');
+const sticky = document.querySelector('.sticky');
+let ascending=true, visible=[];
+lookup('total').textContent=homes.length;
+lookup('doorCount').textContent=values.building.length;
+lookup('areaCount').textContent=values.area.length;
+
+function labelFor(key,n){
+  if(key==='area') return formatArea(n)+' ㎡';
+  return n+(key==='building'?' 号楼':' 层');
+}
+function areaText(full=false){
+  if(!filters.area) return '全部面积';
+  if(!full && filters.area.size>2) return '已选 '+filters.area.size+' 种面积';
+  return values.area.filter(n=>filters.area.has(n)).map(formatArea).join('、')+' ㎡';
+}
+function selectedText(key){
+  const numbers=values[key].filter(n=>filters[key].has(n));
+  const parts=[];
+  for(let i=0;i<numbers.length;i++){
+    const from=numbers[i];
+    while(i+1<numbers.length && numbers[i+1]===numbers[i]+1) i++;
+    parts.push(from===numbers[i]?String(from):from+'–'+numbers[i]);
+  }
+  return names[key]+' '+parts.join('、');
+}
+function summary(){
+  return [areaText(true),...['building','floor'].filter(key=>filters[key]).map(selectedText)].join(' · ');
+}
+// 同一列取并集，不同列取交集。统计各选项时忽略本列，保留其余条件。
+function matches(h,ignore){
+  return keys.every(k=>k===ignore || !filters[k] || filters[k].has(h[k]));
+}
+function countsFor(key){
+  const counts=new Map(values[key].map(n=>[n,0]));
+  let total=0;
+  for(const h of homes){
+    if(!matches(h,key)) continue;
+    counts.set(h[key],counts.get(h[key])+1);
+    total++;
+  }
+  counts.set(0,total);
+  return counts;
+}
+function setFilter(key,picked){
+  filters[key]=picked && picked.size && picked.size<values[key].length ? new Set(picked) : null;
+  render();
+}
+function reset(){
+  keys.forEach(k=>filters[k]=null);
+  render();
+}
+for(const code of [0,...values.area]){
+  const row=document.createElement('label');
+  row.className='choice';
+  row.innerHTML='<input type="checkbox" name="area" value="'+code+'">'+
+    (code ? '<span>'+formatArea(code)+'</span><span aria-hidden="true" class="track"><i></i></span>' : '<span>全部面积</span>')+
+    '<span class="num"></span>';
+  options.append(row);
+}
+options.addEventListener('change',e=>{
+  const code=Number(e.target.value);
+  const next=new Set(filters.area);
+  if(!code) next.clear();
+  else if(e.target.checked) next.add(code);
+  else next.delete(code);
+  setFilter('area',next);
+});
+function updateAreas(){
+  const counts=countsFor('area');
+  const max=Math.max(1,...values.area.map(n=>counts.get(n)));
+  for(const input of options.querySelectorAll('input')){
+    const code=Number(input.value), count=counts.get(code);
+    input.checked=code ? !!filters.area?.has(code) : !filters.area;
+    input.parentElement.classList.toggle('zero',count===0);
+    input.setAttribute('aria-label',(code?labelFor('area',code):'全部面积')+'，'+count+' 套');
+    input.parentElement.querySelector('.num').textContent=count;
+    if(code) input.parentElement.querySelector('.track i').style.width=count/max*100+'%';
+  }
+  lookup('area-selected').textContent=filters.area?areaText():'全部面积（可多选）';
+  lookup('area').setAttribute('aria-label','筛选建筑面积，当前'+areaText(true));
+}
+function updateHeads(){
+  lookup('filters').hidden=!filters.building && !filters.floor;
+  for(const key of ['building','floor']){
+    const trigger=lookup(key), chip=lookup(key+'-chip');
+    const active=!!filters[key];
+    const label=active ? selectedText(key) : names[key];
+    trigger.classList.toggle('active',active);
+    trigger.querySelector('use').setAttribute('href',active?'#funnel':'#chev');
+    trigger.title='筛选'+names[key]+(active?'，已选'+label.slice(2):'');
+    trigger.setAttribute('aria-label',trigger.title);
+    chip.hidden=!active;
+    chip.firstElementChild.textContent=label;
+    chip.title='清除筛选 · '+label;
+    chip.setAttribute('aria-label',chip.title);
+  }
+  lookup('sort').parentElement.setAttribute('aria-sort',ascending?'ascending':'descending');
+  lookup('sort').title='单价当前'+(ascending?'升序，点击切换为降序':'降序，点击切换为升序');
+  lookup('sort').setAttribute('aria-label',lookup('sort').title);
+  measureHeader();
+}
+function measureHeader(){
+  results.style.setProperty('--offset',sticky.getBoundingClientRect().height+'px');
+}
+new ResizeObserver(measureHeader).observe(sticky);
+function render(resetScroll=true){
+  const direction=ascending?1:-1;
+  visible=homes.filter(h=>matches(h)).sort((a,b)=>
+    direction*(a.price-b.price) || a.building-b.building || a.room-b.room);
+  const title='瑞秀雅苑 · '+summary()+' · 共 '+visible.length+' 套 · 单价'+(ascending?'升序':'降序');
+  updateAreas();
+  updateHeads();
+  lookup('heading').textContent=filters.area ?
+    (filters.area.size===1 ? areaText()+' 房源' : '已选 '+filters.area.size+' 种面积') :
+    (filters.building || filters.floor ? '筛选结果':'全部房源');
+  lookup('mobile-count').textContent=numberOfBuildings(visible)+' 个楼号';
+  lookup('count').textContent=visible.length;
+  const first=visible[0]?.price, last=visible[visible.length-1]?.price;
+  lookup('range').textContent=!visible.length ? '—' : first===last ? formatPrice(first) :
+    formatPrice(Math.min(first,last))+' – '+formatPrice(Math.max(first,last));
+  lookup('end-text').textContent='已列出全部 '+visible.length+' 套房源';
+  lookup('empty').hidden=!!visible.length;
+  document.querySelector('.end').hidden=!visible.length;
+  lookup('save').disabled=!visible.length;
+  lookup('caption').textContent=title;
+  lookup('print-heading').textContent=title;
+  lookup('homes').innerHTML=visible.map((h,i)=>
+    '<tr data-ref="'+h.source+'"><td>'+(i+1)+'</td><td>'+h.building+' 号楼</td><td>'+h.floor+' 层</td><td>'+h.room+'</td><td>'+formatArea(h.area)+'</td><td>'+formatPrice(h.price)+'</td></tr>'
+  ).join('');
+  if(resetScroll && results.getBoundingClientRect().top<0){
+    window.scrollTo(0,window.scrollY+results.getBoundingClientRect().top-12);
+  }
+}
+lookup('sort').onclick=()=>{ascending=!ascending;render()};
+lookup('reset').onclick=lookup('clear-empty').onclick=reset;
+for(const key of ['building','floor']) lookup(key+'-chip').onclick=()=>setFilter(key,null);
+lookup('top').onclick=()=>window.scrollTo(0,0);
+
+// 浮层仅编辑临时选择，点“确定”后才影响表格。
+const picker=lookup('picker'), list=lookup('values'), search=lookup('search');
+let field, draft, counts, shown;
+function positionPicker(){
+  if(!picker.open) return;
+  const anchor=lookup(field).getBoundingClientRect();
+  const w=picker.offsetWidth, h=picker.offsetHeight;
+  const center=innerWidth<=560 || innerHeight<500;
+  const left=center ? (innerWidth-w)/2 : Math.max(12,Math.min(anchor.left-12,innerWidth-w-12));
+  const top=center ? (innerHeight-h)/2 : Math.max(12,Math.min(anchor.bottom+3,innerHeight-h-12));
+  picker.style.top=Math.round(top)+'px';
+  picker.style.left=Math.round(left)+'px';
+}
+function syncDraft(){
+  const n=shown.filter(value=>draft.has(value)).length;
+  const all=lookup('all-values');
+  all.checked=!!shown.length && n===shown.length;
+  all.indeterminate=n>0 && n<shown.length;
+  all.disabled=!shown.length;
+  lookup('apply').disabled=!draft.size || !shown.length;
+  lookup('draft-count').textContent='已选 '+draft.size+' 项';
+  for(const input of list.querySelectorAll('input')) input.checked=draft.has(Number(input.value));
+}
+function fillPicker(){
+  list.replaceChildren();
+  for(const n of shown){
+    const row=document.createElement('div'), label=labelFor(field,n);
+    row.className=counts.get(n)?'check-row':'check-row zero';
+    row.innerHTML='<label><input type="checkbox" value="'+n+'" aria-label="'+label+'">'+label+
+      '<small>'+counts.get(n)+' 套</small></label><button class="only" data-only="'+n+'" aria-label="仅选 '+label+'">仅选</button>';
+    list.append(row);
+  }
+  if(!shown.length) list.innerHTML='<p class="no-values">没有匹配的选项</p>';
+  list.scrollTop=0;
+  syncDraft();
+  positionPicker();
+}
+function openPicker(key){
+  field=key;
+  shown=values[key];
+  counts=countsFor(key);
+  draft=new Set(filters[key] || (key==='area' ? [] : values[key]));
+  lookup('picker-title').textContent='筛选'+names[key];
+  lookup('clear-one').textContent=key==='area'?'全部面积':'清除本列筛选';
+  lookup('all-text').textContent='全选';
+  search.value='';
+  search.placeholder='搜索'+names[key];
+  search.setAttribute('aria-label',search.placeholder);
+  search.inputMode=key==='area'?'decimal':'numeric';
+  lookup(key).setAttribute('aria-expanded','true');
+  fillPicker();
+  picker.showModal();
+  list.scrollTop=0;
+  positionPicker();
+  if(matchMedia('(pointer:fine)').matches) search.focus({preventScroll:true});
+}
+function commit(picked){
+  picker.close();
+  setFilter(field,picked);
+}
+for(const key of keys) lookup(key).onclick=()=>openPicker(key);
+window.addEventListener('resize',positionPicker);
+picker.addEventListener('close',()=>lookup(field).setAttribute('aria-expanded','false'));
+search.oninput=()=>{
+  const term=search.value.replace(/\s/g,'');
+  shown=values[field].filter(n=>labelFor(field,n).replace(/\s/g,'').includes(term));
+  lookup('all-text').textContent=term?'全选搜索结果':'全选';
+  // 与 Excel 的列筛选一致，输入关键字时只勾选命中的值。
+  draft=new Set(term ? shown : filters[field] || (field==='area'?[]:shown));
+  fillPicker();
+};
+search.onkeydown=e=>{
+  if(e.key==='Enter' && !e.isComposing){
+    e.preventDefault();
+    if(!lookup('apply').disabled) commit(draft);
+  }
+};
+list.onchange=e=>{
+  const n=Number(e.target.value);
+  if(e.target.checked) draft.add(n);
+  else draft.delete(n);
+  syncDraft();
+};
+list.onclick=e=>{
+  const button=e.target.closest('button[data-only]');
+  if(button){draft=new Set([Number(button.dataset.only)]);syncDraft()}
+};
+lookup('all-values').onchange=e=>{draft=new Set(e.target.checked ? shown : []);syncDraft()};
+lookup('cancel').onclick=()=>picker.close();
+lookup('clear-one').onclick=()=>commit(null);
+lookup('apply').onclick=()=>commit(draft);
+render(false);
+lookup('save').onclick=()=>{
+  const csv=['序号,楼号,楼层,室号,建筑面积（㎡）,单价（元/㎡）',...visible.map((h,i)=>
+    [i+1,h.building+'号楼',h.floor+'层',h.room,formatArea(h.area),(h.price/100).toFixed(2)].join(',')
+  )].join('\r\n');
+  const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='瑞秀雅苑_'+areaText()+'_'+visible.length+'套_'+(ascending?'升序':'降序')+'.csv';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+};
+lookup('map-btn').onclick=()=>{
+  const counts=new Map();
+  for(const item of visible) counts.set(item.building,(counts.get(item.building)||0)+1);
+  lookup('map-summary').textContent=summary()+' · '+counts.size+' 个楼号 · 共 '+visible.length+' 套';
+  lookup('site').innerHTML=layout.map((group,index)=>
+    '<div class="plot"><div class="doors">'+group.map(b=>
+      '<div class="door'+(counts.has(b)?' active':'')+'"><b>'+b+'号楼</b>'+(counts.get(b)||0)+' 套</div>'
+    ).join('')+'</div>'+(index+1)+' 栋</div>'
+  ).join('');
+  lookup('locations').showModal();
+};
+for(const btn of document.querySelectorAll('.source')) btn.onclick=()=>lookup('about').showModal();
+for(const dialog of document.querySelectorAll('dialog')){
+  dialog.querySelector('.close').onclick=()=>dialog.close();
+  dialog.addEventListener('click',e=>{
+    if(e.target!==dialog) return;
+    const r=dialog.getBoundingClientRect();
+    if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) dialog.close();
+  });
+}
+</script>
+</body>
+</html>
