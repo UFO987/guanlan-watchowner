@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>瑞秀雅苑 · 现房查询</title>
-<meta name="description" content="瑞秀雅苑现房查询。按建筑面积、楼号和楼层组合筛选，查看房源套数、室号、单价和楼栋分布。">
+<title>瑞秀雅苑 · 现房查询与选房测算</title>
+<meta name="description" content="瑞秀雅苑现房查询。按建筑面积、楼号和楼层组合筛选，查看房源套数、室号、单价和楼栋分布，也可带入选房计算器测算房款。">
 <style>
 :root{color-scheme:light;--ink:#193831;--sub:#58716b;--teal:#006958;--dark:#075247;--line:#e2ebe7;--soft:#f1f7f4;--radius:16px;--pad:25px;--bar:92px}
 *{box-sizing:border-box}
@@ -74,19 +74,19 @@ fieldset{padding:0;min-width:0;border:0}
 table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;white-space:nowrap;table-layout:fixed;font-size:16px}
 th,td{padding:0 10px}
 th{position:sticky;top:var(--offset,var(--bar));z-index:2;height:45px;font-size:13px;color:#4b665f;background:#eff5f2;font-weight:500;border-bottom:1px solid var(--line)}
-th:last-child{color:var(--teal);font-weight:600}
+th:nth-child(6){color:var(--teal);font-weight:600}
 th .icon{display:inline-block;vertical-align:-3px;stroke-width:2.2;width:16px;height:16px;margin-left:2px}
-tr>*:first-child{width:10%;text-align:center;padding-left:14px}
-tr>*:nth-child(2){width:18%}
-tr>*:nth-child(3){width:14%}
-tr>*:nth-child(4){width:14%}
-tr>*:nth-child(5){width:19%;text-align:right}
-tr>*:last-child{width:25%;text-align:right;padding-right:var(--pad)}
+tr>*:first-child{width:9%;text-align:center;padding-left:14px}
+tr>*:nth-child(2){width:15%}
+tr>*:nth-child(3){width:13%}
+tr>*:nth-child(4){width:12%}
+tr>*:nth-child(5){width:18%;text-align:right}
+tr>*:nth-child(6){width:21%;text-align:right;padding-right:8px}
 td{height:51px;border-bottom:1px solid #e8eeeb}
 tbody tr:last-child td{border:0}
 tbody td:first-child{color:#738880;font-size:13px}
 td:nth-child(2){font-weight:600}
-td:last-child{font-weight:650;letter-spacing:.01em;color:var(--teal);font-size:17px}
+td:nth-child(6){font-weight:650;letter-spacing:.01em;color:var(--teal);font-size:17px}
 tbody tr:hover{background:#f2faf6}
 tbody tr:last-child td:first-child{border-radius:0 0 0 16px}
 tbody tr:last-child td:last-child{border-radius:0 0 16px 0}
@@ -165,10 +165,11 @@ body:has(dialog[open]){overflow:hidden}
   .hero{padding:21px 23px}
   .hero-art{right:-50px}
   th,td{padding:0 6px}
-  tr>*:nth-child(2){width:16%}
-  tr>*:nth-child(3),tr>*:nth-child(4){width:13%}
-  tr>*:nth-child(5){width:21%}
-  tr>*:last-child{width:27%}
+  tr>*:nth-child(2){width:14%}
+  tr>*:nth-child(3){width:12%}
+  tr>*:nth-child(4){width:11%}
+  tr>*:nth-child(5){width:19%}
+  tr>*:nth-child(6){width:23%}
   .actions{gap:6px}
   .btn{font-size:13px;gap:5px;padding:0 9px}
   .choice{padding:0 9px;gap:6px;grid-template-columns:16px 49px 1fr 32px}
@@ -226,20 +227,20 @@ body:has(dialog[open]){overflow:hidden}
   .actions span,.stats .range-label{display:none}
   th,td{padding:0 3px;text-align:center}
   tr>*:first-child{display:none}
-  tr>*:nth-child(2){width:19%}
+  tr>*:nth-child(2){width:18%}
   tr>*:nth-child(3){width:16%}
-  tr>*:nth-child(4){width:14%}
-  tr>*:nth-child(5){width:20%;text-align:center}
-  tr>*:last-child{width:31%;padding-right:var(--pad)}
+  tr>*:nth-child(4){width:12%}
+  tr>*:nth-child(5){width:16%;text-align:center}
+  tr>*:nth-child(6){width:24%;padding-right:8px}
   th{font-size:12px}
   th .icon{width:13px;margin-left:2px;vertical-align:-4px}
-  th:last-child .sort-label{display:inline-grid;grid-template-columns:auto auto;justify-items:center;justify-content:center;column-gap:0}
-  th:last-child .unit{grid-column:1/-1;grid-row:2}
-  th:last-child .icon{grid-column:2;grid-row:1;align-self:center;justify-self:start}
+  th:nth-child(6) .sort-label{display:inline-grid;grid-template-columns:auto auto;justify-items:center;justify-content:center;column-gap:0}
+  th:nth-child(6) .unit{grid-column:1/-1;grid-row:2}
+  th:nth-child(6) .icon{grid-column:2;grid-row:1;align-self:center;justify-self:start}
   th .unit{display:block;font-size:11px;line-height:1.35}
   th .long{display:none}
   td{height:47px;font-size:14px}
-  td:last-child{font-size:15px;letter-spacing:0}
+  td:nth-child(6){font-size:15px;letter-spacing:0}
   .dialog-body{padding:9px 16px 20px}
   .dialog-head{padding:17px 16px 0}
   .site{gap:9px 8px}
@@ -250,7 +251,7 @@ body:has(dialog[open]){overflow:hidden}
   .wrap{padding-inline:5px}
   .mobile-filter{gap:8px}
   #area-selected{font-size:14px}
-  td,td:last-child{font-size:13px}
+  td,td:nth-child(6){font-size:13px}
   .door b{font-size:12px}
   .profile{gap:7px}
   .actions{gap:4px}
@@ -275,6 +276,50 @@ body:has(dialog[open]){overflow:hidden}
   th .unit,th .long{display:inline}
   tr>*:first-child{display:table-cell}
 }
+
+.views{display:flex;width:max-content;align-items:center;padding:3px;gap:3px;border-radius:11px;background:#052e2966;border:1px solid #cbf6e43d;margin-top:15px}
+.views a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 19px;font-size:15px;font-weight:600;border-radius:8px;text-decoration:none;color:#f2fff9}
+.views a:hover{background:#ffffff20}
+.views a[aria-current=page]{background:#fff;color:var(--dark);box-shadow:0 1px 4px #042e2944}
+.views a:focus-visible{outline-color:#a4f1c6}
+.views svg{width:17px;height:17px}
+.hero{padding-block:18px 17px}
+.hero-art{max-width:60%;height:auto;max-height:100%}
+.hero .profile{margin-top:3px}
+#quote{display:block}
+tr>*.calc-action{text-align:center;width:12%;padding:0 14px 0 4px}
+.to-calc{border:1px solid #c6e4d9;background:#f1faf6;border-radius:7px;color:#006552;min-height:30px;padding:0 12px;font:600 13px/1.3 "Microsoft YaHei","PingFang SC",sans-serif}
+.to-calc:hover,.to-calc:focus-visible{color:#fff;background:var(--teal);border-color:var(--teal)}
+tr.picked td{background:#edf8f3}
+tr.picked .to-calc{color:#fff;background:var(--teal);border-color:var(--teal)}
+@media(max-width:1020px){
+  tr>*.calc-action{width:12%;padding:0 7px 0 1px}
+  .to-calc{padding-inline:9px}
+}
+@media(max-width:810px){
+  .hero-art{max-width:68%;height:90%;width:auto}
+  .views a{padding:0 14px;font-size:14px}
+}
+@media(max-width:560px){
+  .hero{padding-block:13px 12px}
+  .hero-art{height:90%;max-width:none;right:-125px;opacity:.55}
+  .views{margin-top:11px}
+  .views a{font-size:14px;gap:5px;min-height:35px;padding:0 13px}
+  .views svg{width:16px;height:16px}
+  tr>*.calc-action{width:14%;padding:0 3px 0 0}
+  .to-calc{font-size:12px;min-height:32px;padding:0 7px}
+}
+@media(max-width:365px){
+  .to-calc{padding:0 5px}
+  tr>*:nth-child(6){padding-right:4px}
+  th,td{padding-inline:1px}
+  .views a{padding-inline:11px}
+}
+@media print{
+  tr>*.calc-action{display:none}
+  tr.picked td{background:none}
+  tr>*:nth-child(6){padding-right:8px}
+}
 </style>
 </head>
 <body>
@@ -286,7 +331,7 @@ body:has(dialog[open]){overflow:hidden}
 </svg>
 <div class="wrap">
 <header class="hero">
-  <h1>瑞秀雅苑<span class="tag">场南村现房查询</span></h1>
+  <h1>瑞秀雅苑<span class="tag">场南村选房</span></h1>
   <p class="profile"><span>手册收录 <b id="total"></b>套</span><i></i><span><b id="doorCount"></b>个楼号</span><i></i><span><b id="areaCount"></b>种建筑面积</span></p>
   <svg class="hero-art" aria-hidden="true" viewBox="0 0 600 140" xmlns="http://www.w3.org/2000/svg">
     <defs>
@@ -342,8 +387,16 @@ body:has(dialog[open]){overflow:hidden}
       <use href="#plant" transform="translate(567 147) scale(1.64)"/><use href="#plant" transform="translate(591 145) scale(1.2)"/>
     </g>
   </svg>
+  <nav class="views" aria-label="选房工具">
+    <a id="show-list" href="#list" aria-current="page" aria-controls="inventory">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10" stroke-width="2.3"/></svg>房源查询
+    </a>
+    <a id="show-quote" href="#calculator" aria-controls="quote">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.7"/><path d="M8 7h8M8 12h.1m3.9 0h.1m3.9 0h.1M8 17h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.2"/></svg>选房计算器
+    </a>
+  </nav>
 </header>
-<main>
+<main id="inventory">
   <aside>
     <section class="panel area-panel" aria-labelledby="area-title">
       <div class="side-title"><h2 id="area-title">建筑面积 <span>㎡ · 可多选</span></h2><span>套数</span></div>
@@ -387,6 +440,7 @@ body:has(dialog[open]){overflow:hidden}
           <th scope="col">室号</th>
           <th scope="col"><span class="long">建筑</span>面积<span class="unit">（㎡）</span></th>
           <th scope="col" aria-sort="ascending"><button class="sort" id="sort"><span class="sort-label">单价<span class="unit">（元/㎡）</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></span></button></th>
+          <th scope="col" class="calc-action">操作</th>
         </tr></thead>
         <tbody id="homes"></tbody>
       </table>
@@ -399,6 +453,7 @@ body:has(dialog[open]){overflow:hidden}
     <div class="mobile-tools"><button class="source" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#info"/></svg>数据来源与统计说明</button></div>
   </div>
 </main>
+<section id="quote" aria-label="选房计算器" hidden></section>
 </div>
 <dialog id="picker" aria-labelledby="picker-title">
   <div class="dialog-head"><h2 id="picker-title">筛选</h2><button class="close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
@@ -436,6 +491,320 @@ body:has(dialog[open]){overflow:hidden}
     <p class="small">本页展示手册中的房源数据，不会实时更新。筛选和导出均在浏览器内完成。</p>
   </div>
 </dialog>
+<template id="quote-template">
+<style>
+ :host{--ink:#142f31;--muted:#556c6b;--green:#006b58;--line:#d9e3df;--soft:#f2f8f5;--pad:clamp(14px,3.2vw,26px)}
+*{box-sizing:border-box}
+
+main{max-width:932px;margin:0 auto;padding:clamp(14px,3vw,30px) 16px 32px}
+header,.bar,.toolbar,.details-title,.hint{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(22px,4.2vw,29px);letter-spacing:.02em;line-height:1.35}
+h2{font-size:17px}
+header{margin-bottom:18px}
+header p{margin-top:4px;color:var(--muted);font-size:14px}
+small,footer,.muted{font-size:13px;color:var(--muted)}
+button,input,select{color:inherit;background:white;border:1px solid #c9d6d2;border-radius:8px;min-width:0;font:inherit}
+button,select,summary{cursor:pointer}
+button{padding:7px 12px;white-space:nowrap;font-size:14px;font-weight:500;color:var(--green)}
+button:hover{background:#eaf5f0}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dcfb6;outline-offset:2px}
+input,select{display:block;width:100%;height:40px;padding:0 10px;font-size:16px}
+input{font-family:Arial,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+input[aria-invalid=true]{border-color:#c05d33;background:#fff6ee}
+label{display:block;font-size:14px;font-weight:500;min-width:0}
+label input,label select{margin-top:5px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px var(--pad);box-shadow:0 2px 4px #123c321f}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+#entry{padding-top:21px;padding-bottom:14px}
+.homes{column-gap:22px;row-gap:10px}
+.home{font-size:17px;font-weight:650;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.home svg{width:20px;height:20px;color:var(--green);flex:none;stroke-width:1.6;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.control{display:flex;align-items:center;position:relative;min-width:0}
+.control .caption,.control .unit{position:absolute;pointer-events:none;color:var(--muted);font-weight:400;white-space:nowrap}
+.control .caption{left:13px;font-size:14px}
+.control .unit{right:13px;font-size:13px}
+.control input,.control select{height:47px;margin:0;border-radius:9px;background:#fff;padding:0 48px 0 61px;font:600 19px/1.25 Arial,"Microsoft YaHei",sans-serif}
+.control select{appearance:none;padding-right:56px}
+.control.pair .unit{right:34px}
+.control.pair::after{content:"";width:6px;height:6px;border:solid var(--muted);border-width:0 1.7px 1.7px 0;transform:rotate(45deg);position:absolute;right:15px;top:calc(50% - 5px);pointer-events:none}
+.price input{color:#005844;background:#f3faf7;font-size:23px;border-color:#abd0c2;height:54px;padding-right:58px}
+.price input::placeholder{color:#708d85;font-size:15px;font-weight:400}
+.control :is(input,select):hover{border-color:#6da394}
+.control :is(input,select):focus{border-color:var(--green);outline:3px solid #007e621f;outline-offset:0;background:white}
+.control input[aria-invalid=true]:not(:placeholder-shown){border-color:#c05d33;background:#fff6ee}
+.actions{display:flex;align-items:center;gap:18px}
+#clear{color:var(--muted);display:flex;align-items:center;gap:5px}
+#clear svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.text-btn{background:none;padding:4px 2px;border:0;color:var(--green)}
+.toolbar{border-top:1px solid var(--line);margin-top:19px;padding-top:12px;flex-wrap:wrap;gap:4px 10px}
+.toolbar .balance{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:14px}
+[aria-expanded]::after{content:"⌄";display:inline-block;margin-left:5px;transform:translateY(-2px)}
+[aria-expanded=true]::after{transform:rotate(180deg) translateY(-2px)}
+[hidden]{display:none!important}
+.reveal{padding-top:12px}
+#samples .duo{margin-top:10px}
+#source{margin:9px 0 0;overflow-wrap:anywhere}
+#source:empty{display:none}
+#summary{margin:15px 0;background:#104842;color:white;border-radius:16px;overflow:hidden}
+.numbers{display:grid;grid-template-columns:1.24fr 1fr 1fr;align-items:center;padding:20px var(--pad)}
+.amount+.amount{border-left:1px solid #ffffff38;padding-left:clamp(14px,3.2vw,30px)}
+.amount span{color:#d7eee8;font-size:14px}
+.amount b{display:block;white-space:nowrap;font-size:clamp(20px,3.2vw,27px);line-height:1.4;letter-spacing:.005em}
+.amount:first-child b{font-size:clamp(28px,4.6vw,38px);color:#e1f7b8}
+.amount small{display:block;color:#deeeea}
+.amount.negative b{color:#ffdbad}
+.hint{padding:10px var(--pad);font-size:14px;background:#ffffff0e;border-top:1px solid #ffffff2a;color:#e7f3ee}
+#hint.warn{color:#ffdfae}
+#area{white-space:nowrap;font-weight:600}
+.details-title{margin-bottom:10px}
+table{width:100%;text-align:left;border-collapse:collapse;table-layout:fixed}
+th,td{padding:9px 0;border-bottom:1px solid #e6eeeb;overflow-wrap:anywhere}
+th{font-size:13px;color:var(--muted);font-weight:500}
+th:first-child,td:first-child{width:26%}
+th:last-child,td:last-child{width:27%;text-align:right}
+td:last-child{font-weight:600}
+td:nth-child(2){font-size:14px;padding-right:8px;color:var(--muted)}
+.subtotal td{font-weight:600;color:var(--green)}
+.grand td{background:#ebf6ef;color:#004a3b;font-weight:700}
+.grand td:first-child{padding-left:8px}
+.grand td:last-child{padding-right:8px}
+.grand td:nth-child(2){font-weight:400}
+#notes{margin-top:12px}
+footer{margin-top:16px;line-height:1.75}
+footer p{margin:6px 0}
+summary{font-weight:bold;color:var(--ink);font-size:14px}
+@media(max-width:720px){
+  main{padding:16px 10px 28px}
+  .panel{padding:14px var(--pad)}
+  header{margin-bottom:12px}
+  .grid{gap:10px}
+  .numbers{grid-template-columns:1fr 1fr;gap:10px 0;padding:14px var(--pad)}
+  .amount:first-child{grid-column:1/-1;display:flex;align-items:baseline;gap:2px 10px;flex-wrap:wrap;border-bottom:1px solid #ffffff38;padding-bottom:8px}
+  .amount:nth-child(2){padding-left:0;border:0}
+  .amount:first-child b{font-size:28px}
+  .hint{flex-wrap:wrap;gap:3px 12px;font-size:13px}
+  #entry{padding-top:16px;padding-bottom:12px}
+  .control input,.control select{font-size:17px;padding-left:46px;padding-right:30px}
+  .price input{font-size:19px;padding-right:43px}
+  .control select{padding-right:46px}
+  .control .caption{left:9px;font-size:13px}
+  .control .unit{right:8px;font-size:12px}
+  .control.pair .unit{right:26px}
+  .control.pair::after{right:10px}
+  .actions{gap:12px}
+  .toolbar .balance{font-size:13px;gap:3px 8px}
+  .toolbar{margin-top:13px}
+  #samples .duo{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  header p{font-size:12px}header button{padding:6px 10px}
+  h2{font-size:16px}
+  .grid{gap:8px}
+  input,select{padding:0 6px}
+  label{font-size:13px}
+  .home{font-size:15px;gap:5px}
+  .home svg{width:17px;height:17px}
+  .control{display:grid;grid-template-columns:1fr auto;row-gap:3px}
+  .control .caption,.control .unit,.control.pair .unit{position:static;font-size:12px}
+  .control input,.control select{grid-column:1/-1;grid-row:2;font-size:16px;height:41px;padding:0 7px;border-radius:7px}
+  .control select{padding-right:24px}
+  .control.pair::after{top:auto;bottom:19px}
+  .price input{font-size:clamp(16px,4.5vw,20px);height:44px;padding:0 5px}
+  .price input::placeholder{font-size:13px}
+  .actions{width:100%;justify-content:space-between}
+  .amount:first-child{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .amount:first-child span{grid-column:1/-1}
+  .amount:first-child small{text-align:right}
+  .amount b{font-size:19px}
+  .amount span,.amount small{font-size:13px}
+  .amount:first-child b{font-size:26px}
+  .toolbar{gap:1px 10px}
+  .toolbar button{font-size:13px}
+  #summary{margin:12px 0}
+  .details-title{margin-bottom:4px}
+  thead{display:none}
+  tr{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:1px 6px;border-bottom:1px solid #e0eae6;padding:8px 0}
+  td,td:first-child,td:last-child{padding:0;width:auto;border:0;font-size:14px}
+  td:nth-child(2){grid-row:2;grid-column:1/-1;font-size:12px}
+  td:last-child{grid-row:1;grid-column:2}
+  tr.grand{background:#ebf6ef}
+  .grand td:first-child,.grand td:nth-child(2){padding-left:4px}
+  .grand td:last-child{padding-right:4px}
+}
+@media(max-width:375px){
+   :host{--pad:10px}
+  .grid{gap:5px}
+  .home{font-size:14px}
+  .home svg{width:15px;height:15px}
+  .amount small{font-size:12px}
+  .amount:first-child b{font-size:23px}
+  .amount b{font-size:17px}
+}
+@page{size:A4;margin:12mm}
+@media print{
+  body{background:white;font-size:12px}
+  main{padding:0}header{margin-bottom:8px}header h1{font-size:20px}
+  button,.reveal,footer details{display:none!important}
+  .panel,#summary{box-shadow:none;padding:8px 12px;border:1px solid #abbab5;break-inside:avoid;margin:6px 0}
+  .numbers{padding:6px 0}
+  #summary,#summary *{color:black!important;background:white}
+  .hint{padding:5px 0}
+  .amount b,.amount:first-child b{font-size:20px}
+  .control input,.control select{font-size:15px;height:30px;background:white}
+  .control.pair::after{display:none}
+  .toolbar{margin:4px 0;padding-top:4px}
+  td,th{padding:5px 0}
+  td:nth-child(2),small,.muted,footer{font-size:12px}
+}
+
+:host{--ink:#193831;--muted:#556c6b;--green:#006958;--pad:clamp(14px,3.2vw,26px);display:block;color:var(--ink);font:15px/1.55 "Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:100%;padding:20px 0 0}
+h1{font-size:22px}
+header{margin:0 2px 13px}
+header p{font-size:13px}
+.panel{box-shadow:0 2px 5px #16443504,0 6px 18px #27413704;border:1px solid #e0e9e5}
+#picked{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 17px;padding:11px 15px;background:#eef7f3;border-radius:9px;color:#194e42;font-size:14px}
+#picked b{color:#005b4b;margin-right:10px}
+#picked p{display:flex;flex-wrap:wrap;gap:1px 4px}
+#pick-room,#print{flex:none}
+#pick-room{background:#006958;color:#fff;border-color:#006958;display:flex;align-items:center;gap:7px}
+#pick-room:hover{background:#035548}
+#pick-room svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#entry{padding-top:16px}
+#example-tip{font-size:12px;color:var(--muted);margin:7px 0 0}
+#source{font-size:13px}
+@media(max-width:810px){
+  main{padding:15px 0 0}
+  #picked{padding:10px 12px}
+  #entry{padding-top:12px}
+  .control input,.control select{font-size:17px;padding-left:46px;padding-right:35px}
+  .control select{padding-right:46px}
+  .price input{font-size:18px;padding-right:48px}
+  .control .caption{left:9px;font-size:13px}
+  .control .unit{right:8px;font-size:12px}
+  .control.pair .unit{right:26px}
+  .control.pair::after{right:10px}
+}
+@media(max-width:685px){
+  .control{display:grid;grid-template-columns:1fr auto;row-gap:3px}
+  .control .caption,.control .unit,.control.pair .unit{position:static;font-size:12px}
+  .control input,.control select{grid-column:1/-1;grid-row:2;font-size:16px;height:41px;padding:0 6px;border-radius:7px}
+  .control select{padding-right:24px}
+  .control.pair::after{top:auto;bottom:19px}
+  .price input{font-size:clamp(16px,4.5vw,19px);height:44px;padding:0 5px}
+}
+@media(max-width:560px){
+  main{padding-top:12px}
+  header{margin:0 4px 10px}
+  h1{font-size:18px}
+  header p{font-size:12px}
+  #picked{margin-bottom:10px;padding:9px 10px;gap:5px;font-size:12px}
+  #picked b{font-size:13px;margin-right:0}
+  #pick-room{font-size:13px;padding:7px 8px;gap:3px}
+  .balance{width:100%}
+  #settings{grid-template-columns:1fr}
+  .amount:first-child{grid-template-columns:auto 1fr}
+  .amount:first-child small{overflow-wrap:anywhere}
+}
+@media(max-width:375px){
+  #pick-room{padding-inline:6px}
+  #picked{padding:8px 7px}
+  #picked-detail{font-size:11px}
+  .price input{font-size:16px}
+  .toolbar .balance{font-size:12px}
+  .amount:first-child b{font-size:21px}
+  .amount small{overflow-wrap:anywhere}
+}
+@media print{
+  main{padding:0}
+  #example-tip,#pick-room{display:none!important}
+  #picked{padding:0;background:none;margin-bottom:5px}
+  header{margin-bottom:5px}
+  #entry{padding-top:8px}
+}
+</style>
+<main>
+<header>
+  <div><h1>场南村选房测算</h1><p>龙珠苑二层、三层房屋户适用 · 两套期房加一套现房</p></div>
+  <button id="print">打印明细</button>
+</header>
+<section class="panel" id="entry" aria-label="房型与单价">
+  <div id="picked">
+    <p><b id="picked-label"></b><span id="picked-detail"></span></p>
+    <button id="pick-room">选择房源</button>
+  </div>
+  <div class="grid homes">
+    <h2 class="home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17m0-11h4v11M9 7h.5M12 7h.5M9 11h.5M12 11h.5M9 21v-5h3v5"/></svg>期房一</h2>
+    <h2 class="home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17m0-11h4v11M9 7h.5M12 7h.5M9 11h.5M12 11h.5M9 21v-5h3v5"/></svg>期房二</h2>
+    <h2 class="home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 21v-7h4v7"/></svg>现房</h2>
+    <label class="control price"><span class="caption">单价</span><input id="b" aria-label="期房一单价" inputmode="decimal" enterkeyhint="next" value="4410" placeholder="输入单价" autocomplete="off"><span class="unit">元/㎡</span></label>
+    <label class="control price"><span class="caption">单价</span><input id="d" aria-label="期房二单价" inputmode="decimal" enterkeyhint="next" value="4410" placeholder="输入单价" autocomplete="off"><span class="unit">元/㎡</span></label>
+    <label class="control price"><span class="caption">单价</span><input id="p" aria-label="现房单价" inputmode="decimal" enterkeyhint="done" value="4110" placeholder="输入单价" autocomplete="off"><span class="unit">元/㎡</span></label>
+    <label class="control pair"><span class="caption">面积</span><select id="a" aria-label="期房一面积" aria-description="两套期房面积联动，合计180平方米">
+      <option>55</option><option>75</option><option selected>90</option><option>105</option><option>125</option>
+    </select><span class="unit">㎡</span></label>
+    <label class="control pair"><span class="caption">面积</span><select id="c" aria-label="期房二面积" aria-description="两套期房面积联动，合计180平方米">
+      <option>55</option><option>75</option><option selected>90</option><option>105</option><option>125</option>
+    </select><span class="unit">㎡</span></label>
+    <label class="control"><span class="caption">面积</span><input id="s" aria-label="现房面积" inputmode="decimal" value="79.26" autocomplete="off"><span class="unit">㎡</span></label>
+  </div>
+  <div class="toolbar">
+    <div class="balance"><span id="baseLabel"></span><span id="cashLabel"></span><button class="text-btn" aria-expanded="false" aria-controls="settings">调整补偿</button></div>
+    <div class="actions">
+      <button class="text-btn" id="clear"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m3 10 8-8 6 6-9 9H5l-4-5zM6 7l6 6M8 17h10"/></svg>清空三项单价</button>
+      <button class="text-btn" aria-expanded="false" aria-controls="samples">载入价表示例</button>
+    </div>
+  </div>
+  <p id="example-tip">期房单价和补偿金额初始为示例，请按实际情况调整。输入内容只在当前浏览器内使用。</p>
+  <div class="reveal grid duo" id="settings" hidden>
+    <label>房屋货币补偿（万元）<input id="base" inputmode="decimal" value="100" autocomplete="off"></label>
+    <label>可抵扣的其他补偿（万元）<input id="cash" inputmode="decimal" value="30" autocomplete="off"></label>
+  </div>
+  <div class="reveal" id="samples" hidden>
+    <label>整套示例（替换面积和单价，保留补偿金额）<select id="plan">
+      <option>明白纸示例 · 90 + 90 + 79.26 ㎡</option>
+      <option>两套同层三房 · 90 + 90 + 82.31 ㎡</option>
+      <option>五楼与六楼 · 105 + 75 + 75.53 ㎡</option>
+      <option>大三房配一房 · 125 + 55 + 88.79 ㎡</option>
+      <option>三套均在一楼 · 105 + 75 + 92.73 ㎡</option>
+      <option>多留现金 · 90 + 90 + 59.73 ㎡</option>
+      <option disabled>自行搭配</option>
+    </select></label>
+    <div class="grid duo">
+      <label>单独载入期房<select id="future"></select></label>
+      <label>单独载入现房<select id="spot"></select></label>
+    </div>
+    <p class="muted" id="source"></p>
+  </div>
+</section>
+<section id="summary" aria-label="测算结果" aria-live="polite" aria-atomic="true">
+  <div class="numbers">
+    <div class="amount"><span>三套总房款</span><b id="total"></b><small id="totalYuan"></small></div>
+    <div class="amount"><span>超面积房款</span><b id="pay"></b><small id="payYuan"></small></div>
+    <div class="amount" id="netBox"><span id="netLabel">抵扣后结余</span><b id="net"></b><small id="netYuan"></small></div>
+  </div>
+  <div class="hint"><span id="area"></span><span id="hint"></span></div>
+</section>
+<section class="panel" aria-labelledby="detailTitle">
+  <div class="details-title"><h2 id="detailTitle">房款明细</h2><small>金额单位为元</small></div>
+  <table>
+    <thead><tr><th>项目</th><th>计算方式</th><th>金额或面积</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="muted" id="notes"></p>
+</section>
+<footer>
+  <p>本页仅估算购房款。奖励和过渡费未另计，契税、维修资金、物业费等另付。期房交付时按实测面积结算，多退少补。</p>
+  <details><summary>计价规则与资料来源</summary>
+    <p>房屋货币补偿先用于期房，余额按现房单价折算应安置面积。装修等其他补偿只抵扣超面积房款。每户最多 30 ㎡ 享受优惠价，未用足不增配。</p>
+    <p>两套期房面积联动，合计 180 ㎡。现房按南大、大场标准测算，每平方米优惠价 5,250 元，超过优惠面积部分为 39,000 元。</p>
+    <p>依据《老房换新房 怎么算？》第 1 页、大场镇 2026 年 12 月 13 日选房购房及签约搬迁办法第 3–6、8–9 页及 2026 年 12 月 10 日两份一房一价表。示例房号不代表实时余房，具体搭配及相邻靠档以现场审核为准。本页不适用“女儿房”。</p>
+  </details>
+</footer>
+</main>
+</template>
 <script>
 'use strict';
 // 依一房一价表中的序号存放，每行依次为楼号、室号、建筑面积（0.01㎡）、单价（分/㎡）。
@@ -934,7 +1303,7 @@ for(const key of keys){
 const options = lookup('options');
 const results = document.querySelector('.results');
 const sticky = document.querySelector('.sticky');
-let ascending=true, visible=[];
+let ascending=true, visible=[], pickedRef=null;
 lookup('total').textContent=homes.length;
 lookup('doorCount').textContent=values.building.length;
 lookup('areaCount').textContent=values.area.length;
@@ -1060,7 +1429,8 @@ function render(resetScroll=true){
   lookup('caption').textContent=title;
   lookup('print-heading').textContent=title;
   lookup('homes').innerHTML=visible.map((h,i)=>
-    '<tr data-ref="'+h.source+'"><td>'+(i+1)+'</td><td>'+h.building+' 号楼</td><td>'+h.floor+' 层</td><td>'+h.room+'</td><td>'+formatArea(h.area)+'</td><td>'+formatPrice(h.price)+'</td></tr>'
+    '<tr class="'+(h.source===pickedRef?'picked':'')+'" data-ref="'+h.source+'"><td>'+(i+1)+'</td><td>'+h.building+' 号楼</td><td>'+h.floor+' 层</td><td>'+h.room+'</td><td>'+formatArea(h.area)+'</td><td>'+formatPrice(h.price)+'</td>'+
+    '<td class="calc-action"><button class="to-calc" aria-label="测算 '+h.building+' 号楼 '+h.room+' 室">测算</button></td></tr>'
   ).join('');
   if(resetScroll && results.getBoundingClientRect().top<0){
     window.scrollTo(0,window.scrollY+results.getBoundingClientRect().top-12);
@@ -1196,6 +1566,309 @@ for(const dialog of document.querySelectorAll('dialog')){
     if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) dialog.close();
   });
 }
+
+// 切换测算与查询时保留筛选、排序、浏览位置及测算草稿。
+const queryView=lookup('inventory'), quoteView=lookup('quote');
+const projectTitle='瑞秀雅苑 · 现房查询与选房测算';
+const calcTitle='场南村选房测算 · 瑞秀雅苑';
+let listPosition=0;
+function switchView(){
+  const useCalc=location.hash==='#calculator';
+  if(useCalc && !queryView.hidden) listPosition=window.scrollY;
+  queryView.hidden=useCalc;
+  quoteView.hidden=!useCalc;
+  document.title=useCalc?calcTitle:projectTitle;
+  lookup('show-list').setAttribute('aria-current',useCalc?'false':'page');
+  lookup('show-quote').setAttribute('aria-current',useCalc?'page':'false');
+  if(!useCalc) measureHeader();
+  window.scrollTo(0,useCalc?0:listPosition);
+}
+function navigate(useCalc){
+  const target=useCalc?'#calculator':'#list';
+  if(location.hash!==target) {
+    try{history.pushState(null,'',target)}
+    catch{location.hash=target}
+  }
+  switchView();
+}
+for(const link of document.querySelectorAll('.views a')){
+  link.addEventListener('click',e=>{
+    if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if(link.id==='show-list' && !queryView.hidden) listPosition=0;
+    navigate(link.id==='show-quote');
+  });
+}
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+window.addEventListener('popstate',switchView);
+window.addEventListener('hashchange',switchView);
+const calculator=(()=>{
+'use strict';
+const root = lookup('quote').attachShadow({mode:'open'});
+root.append(lookup('quote-template').content.cloneNode(true));
+const el = id => root.getElementById(id);
+let chosen=null;
+const F=[
+['90 + 90 ㎡ · 明白纸均价',90,4410,90,4410,'明白纸按均价估算，两套拆分仅示意'],
+['90 + 90 ㎡ · 同层',90,4394.92,90,4394.92,'1幢1号402室、403室（期房表第4页）'],
+['105 + 75 ㎡ · 两套五楼',105,4409.92,75,4334.92,'5幢8号502室、3幢5号502室（期房表第11、7页）'],
+['125 + 55 ㎡ · 二楼、三楼',125,4299.92,55,4324.92,'20幢28号202室、2幢2号302室（期房表第25、4页）'],
+['105 + 75 ㎡ · 两套一楼',105,4309.92,75,4244.92,'11幢15号102室、3幢5号102室（期房表第16、7页）']
+];
+const H=[
+['乾康苑 79.26 ㎡ · 两房',79.26,4110,'乾康苑2幢3号103室（现房表第20页）'],
+['乾康苑 82.31 ㎡ · 两房',82.31,3795,'乾康苑5幢9号101室（现房表第20页）'],
+['瑞秀雅苑 75.53 ㎡ · 两房',75.53,3910.06,'瑞秀雅苑1幢14号603室（现房表第22页）'],
+['乾康苑 88.79 ㎡ · 两房',88.79,3795,'乾康苑5幢9号104室（现房表第20页）'],
+['瑞秀雅苑 92.73 ㎡ · 三房',92.73,3640.13,'瑞秀雅苑1幢14号101室（现房表第22页）'],
+['乾康苑 59.73 ㎡ · 一房',59.73,3900,'乾康苑6幢17号403室（现房表第20页）']
+];
+const pairs=[[0,0],[1,1],[2,2],[3,3],[4,4],[1,5]];
+const prices = ['b','d','p'];
+const fields = ['a','s',...prices,'base','cash'];
+const captions = {base:'房屋货币补偿',cash:'其他补偿',s:'现房面积',b:'期房一单价',d:'期房二单价',p:'现房单价'};
+const draftKey = 'guanlan-watchowner:quote-v1';
+const fmt = n => n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money = n => fmt(n)+' 元';
+const sqm = n => fmt(n)+' ㎡';
+// 折算面积只在显示时取舍，保证高价部分也能按明细近似复核到分。
+const detailArea = n => n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:8})+' ㎡';
+const rate = n => fmt(n)+' 元/㎡';
+function number(id) {
+  const s = el(id).value.normalize('NFKC').trim();
+  if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?$/.test(s)) return NaN;
+  return Number(s.replaceAll(',',''));
+}
+function saveDraft() {
+  try {
+    const inputs=fields.map(id=>el(id).value);
+    sessionStorage.setItem(draftKey,JSON.stringify({inputs,building:chosen?.building,room:chosen?.room}));
+  } catch {}
+}
+function restoreDraft() {
+  try {
+    const draft=JSON.parse(sessionStorage.getItem(draftKey));
+    if(!draft || !Array.isArray(draft.inputs) || draft.inputs.length!==fields.length ||
+       !draft.inputs.every(v=>typeof v==='string') || !['90','105','125','75','55'].includes(draft.inputs[0])) return;
+    fields.forEach((id,i)=>el(id).value=draft.inputs[i]);
+    chosen=homes.find(h=>h.building===draft.building && h.room===draft.room) || null;
+  } catch {}
+}
+function applyHome(h) {
+  chosen=h;
+  el('s').value=formatArea(h.area);
+  el('p').value=(h.price/100).toFixed(2);
+  render();
+}
+function roomTitle(h) {
+  return '瑞秀雅苑 '+h.building+' 号楼 '+h.room+' 室';
+}
+function showHome(s,p,j) {
+  pickedRef=chosen?.source ?? null;
+  lookup('homes').querySelector('.picked')?.classList.remove('picked');
+  if(pickedRef) lookup('homes').querySelector('[data-ref="'+pickedRef+'"]')?.classList.add('picked');
+  el('picked-label').textContent=chosen?roomTitle(chosen):j>=0?'现房示例 · '+H[j][0].split(' ')[0]:'自填现房';
+  const brief=s && p ? sqm(s)+' × '+rate(p) : '可填写面积和单价，或从瑞秀雅苑房源表中选择';
+  el('picked-detail').textContent=chosen ? chosen.floor+' 层 · '+brief : brief;
+  el('pick-room').textContent=chosen?'更换房源':'选择房源';
+  el('spot').options[H.length].textContent=chosen ? roomTitle(chosen) : '自行填写';
+  lookup('show-quote').title=chosen ? '选房计算器 · '+roomTitle(chosen) : '选房计算器';
+}
+function initMenu(id,items) {
+  items.forEach(row=>el(id).add(new Option(row[0])));
+  const custom = new Option('自行填写');
+  custom.disabled = true;
+  el(id).add(custom);
+}
+function setFuture(i) {
+  const [,a,b,,d] = F[i];
+  el('a').value = a;
+  el('b').value = b;
+  el('d').value = d;
+}
+function setSpot(i) {
+  chosen=null;
+  const [,s,p] = H[i];
+  el('s').value = s;
+  el('p').value = p;
+}
+function syncExample(a,b,c,d,s,p) {
+  const i = F.findIndex(r=>r[1]===a && r[2]===b && r[3]===c && r[4]===d);
+  const j = chosen ? -1 : H.findIndex(r=>r[1]===s && r[2]===p);
+  showHome(s,p,j);
+  const k = pairs.findIndex(pair=>pair[0]===i && pair[1]===j);
+  el('future').selectedIndex = i<0 ? F.length : i;
+  el('spot').selectedIndex = j<0 ? H.length : j;
+  el('plan').selectedIndex = k<0 ? pairs.length : k;
+  const refs = [];
+  if (i===0 && j===0) refs.push('当前为明白纸示例，可直接修改三项单价。');
+  else {
+    if (i>=0) refs.push('期房参考 '+F[i][5]);
+    if (chosen) refs.push('已选现房 '+roomTitle(chosen));
+    else if (j>=0) refs.push('现房参考 '+H[j][3]);
+  }
+  el('source').textContent = refs.join(' · ');
+}
+function displayMoney(id, n) {
+  el(id).textContent = n==null ? '—' : fmt(n/10000)+' 万元';
+  el(id+'Yuan').textContent = n==null ? '' : money(n);
+}
+function hint(message, warn=false) {
+  el('hint').textContent = message;
+  el('hint').className = warn ? 'warn' : '';
+}
+function detail(item,formula,result,style='') {
+  const row = el('rows').insertRow();
+  row.className = style;
+  for (const value of [item,formula,result]) row.insertCell().textContent=value;
+}
+function calculate({base,cash,a,b,c,d,s,p}) {
+  const first = a*b, second = c*d, future = first+second;
+  const left = base*10000-future;
+  if (left < -1e-7) return {first,second,future,left};
+  const low = 5250, high = 39000;
+  const cover = Math.max(0,left)/p;
+  const usedArea = Math.min(s,cover);
+  const exchanged = Math.min(s*p,Math.max(0,left));
+  const extra = Math.max(0,s-usedArea);
+  const u = Math.min(30,extra), v = Math.max(0,extra-30);
+  const pay = u*low + v*high;
+  const spot = exchanged + pay;
+  const total = future + spot;
+  const net = cash*10000 - pay;
+  return {first,second,future,left,low,high,cover,usedArea,exchanged,extra,u,v,pay,spot,total,net};
+}
+function render() {
+  if(chosen && (number("s")!==chosen.area/100 || number("p")!==chosen.price/100)) chosen=null;
+  saveDraft();
+  const a = Number(el('a').value), c = 180-a;
+  el('c').value = c;
+  const values = {a,c};
+  const invalid = [];
+  for (const id of Object.keys(captions)) {
+    const v = number(id);
+    const ok = Number.isFinite(v) && v < 1e9 && (id==='cash' ? v>=0 : v>0);
+    values[id] = ok ? v : NaN;
+    el(id).setAttribute('aria-invalid',String(!ok));
+    if (!ok) invalid.push(id);
+  }
+  const {base,cash,b,d,s,p} = values;
+  el('baseLabel').textContent = '房屋补偿 '+(base || '—')+' 万元';
+  el('cashLabel').textContent = '其他补偿 '+(isNaN(cash)?'—':cash)+' 万元';
+  el('area').textContent = s ? '共 '+sqm(a+c+s) : '面积待填';
+  syncExample(a,b,c,d,s,p);
+  el('rows').replaceChildren();
+  el('notes').textContent = '';
+  el('netBox').classList.remove('negative');
+  el('netLabel').textContent = '抵扣后结余';
+  for (const id of ['total','pay','net']) displayMoney(id,null);
+  detail('期房一',a+' ㎡ × '+(b?rate(b):'待填单价'),b?money(a*b):'—');
+  detail('期房二',c+' ㎡ × '+(d?rate(d):'待填单价'),d?money(c*d):'—');
+  detail('两套期房合计','期房一 + 期房二',b&&d?money(a*b+c*d):'—','subtotal');
+  if (invalid.some(id=>id!=='cash')) {
+    const ids = invalid.filter(id=>id!=='cash');
+    const missing = ids.every(id=>!el(id).value.trim());
+    hint((missing?'请填写':'请检查')+ids.map(id=>captions[id]).join('、')+(missing?'。':'，请输入正数。'),!missing);
+    detail('现房',(s?sqm(s):'面积待填')+' · '+(p?rate(p):'单价待填'),'待测算');
+    return;
+  }
+  const {future,left,low,high,cover,usedArea,exchanged,extra,u,v,pay,spot,total,net} = calculate(values);
+  if (left < -1e-7) {
+    hint('期房款已超过房屋补偿，需先确认期房超面积计价方式。',true);
+    detail('期房超出金额','两套期房合计 − 房屋补偿',money(-left));
+    return;
+  }
+  const unused = left-exchanged > 1e-7;
+  displayMoney('total',total);
+  displayMoney('pay',pay);
+  if (Number.isFinite(net)) {
+    const debt = net < -1e-7;
+    el('netLabel').textContent = debt ? '抵扣后仍需自付' : '抵扣后结余';
+    el('netBox').classList.toggle('negative',debt);
+    displayMoney('net',Math.abs(net));
+  }
+  if (invalid.includes('cash')) hint('请在“调整补偿”中填写其他补偿，可填 0。',true);
+  else if (unused) hint('尚有 '+money(left-exchanged)+' 调换额度未用，未计入结余，请现场确认。',true);
+  else if (v>40+1e-7) hint('高价部分为 '+sqm(v)+'，超过原则上限 40 ㎡，仅作试算。',true);
+  else if (v>5+1e-7) hint('超过优惠上限 '+sqm(v)+'，须四方一事一议审核。',true);
+  else if (v>1e-7) hint('超过优惠上限 '+sqm(v)+'，需专项工作组审核。',true);
+  else hint('超面积 '+sqm(extra)+'，均按优惠价 '+rate(low)+' 计算。');
+  detail('剩余调换金额',money(base*10000)+' − '+money(future),money(Math.max(0,left)));
+  detail('现房可调换面积',money(Math.max(0,left))+' ÷ '+rate(p),detailArea(cover));
+  detail('现房调换款',detailArea(usedArea)+' × '+rate(p),money(exchanged));
+  detail('现房超出面积',detailArea(s)+' − '+detailArea(usedArea),detailArea(extra));
+  detail('优惠价部分',detailArea(u)+' × '+rate(low),money(u*low));
+  detail('高价部分',detailArea(v)+' × '+rate(high),money(v*high));
+  detail('超面积房款','优惠价部分 + 高价部分',money(pay));
+  detail('现房合计','现房调换款 + 超面积房款',money(spot),'subtotal');
+  detail('三套总房款',money(future)+' + '+money(spot),money(total),'grand');
+  if (unused) detail('未用调换额度','剩余调换金额 − 现房调换款',money(left-exchanged));
+  if (Number.isFinite(net)) {
+    detail(el('netLabel').textContent,net < -1e-7 ? money(pay)+' − '+money(cash*10000) : money(cash*10000)+' − '+money(pay),money(Math.abs(net)),'subtotal');
+  }
+  el('notes').textContent = '现房超面积部分单独分档计价。折算面积按未取整的数值计算，明细最多显示 8 位小数，金额显示到分。';
+}
+initMenu('future',F);
+initMenu('spot',H);
+el('plan').onchange = () => {
+  const [f,h] = pairs[el('plan').selectedIndex];
+  setFuture(f); setSpot(h); render();
+};
+el('future').onchange = () => { setFuture(el('future').selectedIndex); render(); };
+el('spot').onchange = () => { setSpot(el('spot').selectedIndex); render(); };
+for (const button of root.querySelectorAll('button[aria-controls]')) {
+  button.onclick = () => {
+    const panel = el(button.getAttribute('aria-controls'));
+    panel.hidden = !panel.hidden;
+    button.setAttribute('aria-expanded',String(!panel.hidden));
+  };
+}
+function focusPrice(index) {
+  const input = el(prices[index]);
+  input.focus(); input.select();
+}
+for (const id of fields) {
+  const field = el(id);
+  if (field.tagName==='SELECT') field.onchange=render;
+  else {
+    field.oninput=render;
+    field.onfocus=()=>field.select();
+    field.onkeydown=event=>{
+      if (event.key!=='Enter' || event.isComposing) return;
+      event.preventDefault();
+      if (field.getAttribute('aria-invalid')==='true') { field.select(); return; }
+      const index = prices.indexOf(id);
+      if (index===0 || index===1) focusPrice(index+1);
+      else field.blur();
+    };
+  }
+}
+el('c').onchange = () => {
+  el('a').value = 180 - Number(el('c').value);
+  render();
+};
+el('clear').onclick = () => {
+  prices.forEach(id=>el(id).value='');
+  render();
+  focusPrice(0);
+};
+el('print').onclick = () => window.print();
+el('pick-room').onclick = () => navigate(false);
+restoreDraft();
+render();
+
+return {applyHome};
+})();
+lookup('homes').addEventListener('click',e=>{
+  const button=e.target.closest('button.to-calc');
+  if(!button) return;
+  const h=homes.find(item=>item.source===Number(button.closest('tr').dataset.ref));
+  if(h){
+    calculator.applyHome(h);
+    navigate(true);
+  }
+});
+switchView();
 </script>
 </body>
 </html>
